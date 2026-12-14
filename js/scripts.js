@@ -107,30 +107,38 @@ navigationWebSite();
 function mettreAJourPagination() {
   const prevBtn = document.getElementById("prevBtn");
   const nextBtn = document.getElementById("nextBtn");
-  const nStr = sessionStorage.getItem("n");
+  if (!prevBtn || !nextBtn) return;
 
-  // Si on n'est pas sur une page numérotée (ex: index.html), on ne fait rien
-  if (!prevBtn || !nextBtn || nStr === null) return;
+  // 1. Liste exacte des pages dans l'ordre chronologique
+  const pages = [
+    "intro.html",
+    "lesson-1.html",
+    "lesson-2.html",
+    "lesson-3A.html",
+    "lesson-3B.html",
+    "lesson-4.html",
+    "lesson-5.html"
+  ];
 
-  const n = parseInt(nStr, 10);
-  const totalLecons = 5; // Nombre maximal de leçons dans votre dossier M1
+  // 2. Récupérer le nom du fichier actuel dans l'URL
+  const fichierActuel = window.location.pathname.split("/").pop();
+  const index = pages.indexOf(fichierActuel);
 
-  // --- Gestion du lien PRECEDENT ---
-  if (n <= 0) {
-    // Sur intro.html (n = 0), pas de page précédente : on grise ou masque le lien
-    prevBtn.style.visibility = "hidden"; 
-  } else if (n === 0) {
-    prevBtn.href = "intro.html";
+  // Si la page actuelle n'est pas dans la liste (ex: index.html), on arrête
+  if (index === -1) return;
+
+  // 3. Lien PRECEDENT
+  if (index === 0) {
+    prevBtn.style.visibility = "hidden";
   } else {
-    prevBtn.href = `lesson-${n - 1}.html`;
+    prevBtn.href = pages[index - 1];
   }
 
-  // --- Gestion du lien SUIVANT ---
-  if (n >= totalLecons) {
-    // Sur lesson-5.html (n = 5), pas de page suivante
+  // 4. Lien SUIVANT
+  if (index === pages.length - 1) {
     nextBtn.style.visibility = "hidden";
   } else {
-    nextBtn.href = `lesson-${n + 1}.html`;
+    nextBtn.href = pages[index + 1];
   }
 }
 
