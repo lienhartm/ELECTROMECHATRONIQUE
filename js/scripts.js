@@ -50,21 +50,22 @@ document.querySelectorAll("a").forEach(bouton => {
     });
 });
 
-if (nomFichier === "") {
+if (nomFichier === "" || nomFichier === "index.html") {
   sessionStorage.setItem("page", "index");
-  sessionStorage.setItem("type", "null");
-  //console.table(sessionStorage);
-} else  if (nomFichier != "") {
-  sessionStorage.setItem("page", nomFichier.replace(".html", ""));
+  sessionStorage.removeItem("type");
+  sessionStorage.removeItem("n");
+} else {
+  const pageSansExt = nomFichier.replace(".html", "");
+  sessionStorage.setItem("page", pageSansExt);
+
   let numero = nomFichier.replace(/\D/g, "");
-  if (numero === "" && sessionStorage.getItem("page") === "intro") {
+  if (pageSansExt === "intro") {
     numero = 0;
-  } else if (numero === "" && sessionStorage.getItem("page") === "index") {
-    numero = "null";
   }
   sessionStorage.setItem("n", numero);
-  console.table(sessionStorage);
 }
+
+//console.table(sessionStorage);
 
 // -------------------------
 // website navigation display
@@ -99,4 +100,39 @@ function navigationWebSite() {
 
 // Appel automatique de la fonction au chargement
 navigationWebSite();
+
+// -------------------------
+// website navigation precedent / suivant
+// -------------------------
+function mettreAJourPagination() {
+  const prevBtn = document.getElementById("prevBtn");
+  const nextBtn = document.getElementById("nextBtn");
+  const nStr = sessionStorage.getItem("n");
+
+  // Si on n'est pas sur une page numérotée (ex: index.html), on ne fait rien
+  if (!prevBtn || !nextBtn || nStr === null) return;
+
+  const n = parseInt(nStr, 10);
+  const totalLecons = 5; // Nombre maximal de leçons dans votre dossier M1
+
+  // --- Gestion du lien PRECEDENT ---
+  if (n <= 0) {
+    // Sur intro.html (n = 0), pas de page précédente : on grise ou masque le lien
+    prevBtn.style.visibility = "hidden"; 
+  } else if (n === 0) {
+    prevBtn.href = "intro.html";
+  } else {
+    prevBtn.href = `lesson-${n - 1}.html`;
+  }
+
+  // --- Gestion du lien SUIVANT ---
+  if (n >= totalLecons) {
+    // Sur lesson-5.html (n = 5), pas de page suivante
+    nextBtn.style.visibility = "hidden";
+  } else {
+    nextBtn.href = `lesson-${n + 1}.html`;
+  }
+}
+
+mettreAJourPagination();
 
