@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <!-- Encodage des caractères (indispensable pour les accents) -->
+  <meta charset="UTF-8">
+
+  <!-- Adaptation aux écrans mobiles (Responsive Design) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Titre affiché dans l'onglet du navigateur et sur Google -->
+    <title>OSOYOO</title>
+
+  <!-- Description affichée dans les résultats de recherche -->
+  <meta name="description" content="Courte description de votre page en 150 caractères maximum.">
+
+  <!-- Icône de l'onglet (Favicon) -->
+  <link rel="icon" type="image/png" href="favicon.png">
+
+    <!-- Lien vers votre feuille de style CSS -->
+    <link rel="stylesheet" href="../../css/styles.css">
+
+    <!-- Script JavaScript (chargé sans bloquer l'affichage de la page) -->
+    <script src="../../js/scripts.js" defer></script>
+</head>
+<body id="top">>
+
+    <header>
+      <div class="header">
+        <a href="https://osoyoo.store/fr-eu" target="_blank" ><img class="logo" src="../../medias/images/Logo.png" width="192"></a>
+        <a href="https://technistub.org/" target="_blank" ><img class="logo" src="../../medias/images/technistub.png" height="51"></a>
+      </div>
+      <div class="title">
+        <h1>Leçon 1 : Assemblage d’une voiture robot</h1>
+        <ol>
+          <li><a href="#objectif">Objectif</a></li>
+          <li><a href="#composantsetdispositifs">Composants et dispositifs</a></li>
+          <li><a href="#installationmaterielle">Installation matérielle</a></li>
+          <li><a href="#connexiondescircuits">Connexion des circuits</a></li>
+          <li><a href="#installationlogicielle">Installation logicielle</a></li>
+          <li><a href="#commentjouer">Comment jouer</a></li>
+        </ol>
+        <div class="information">
+          <div class="navigation" id="navigation"></div>
+          <div class="fix"><a href="">PRECEDENT</a> - <a href="#top">TOP</a> - <a href="intro.html" data-type="M1">RETOUR</a> - <a href="#bottom">BOTTOM</a> - <a href="">SUIVANT</a></div>
+        </div>
+      </div>
+    </header>
+
+<main>
+
+<h2 id="objectif">Objectif</h2>
+<p>La roue Mecanum Omni est une technologie de roue très puissante qui permet aux voitures robotisées de faire un mouvement omnidirectionnel (décalage parallèle vers gauche et droite).</p>
+
+<p>Dans ce projet, nous allons montrer comment utiliser Arduino pour contrôler une voiture robot de roue Osoyoo Brand Mecanum.</p>
+
+<h2 id="composantsetdispositifs">Composants et dispositifs</h2>
+<ul>
+<li>OSOYOO Mecanum Roues Chassise de voiture robotique x 1 (2xleft-wheels/2xright-wheels and Motor x 4)</li>
+<li>Carte OSOYOO MEGA2560 entièrement compatible avec Arduino</li>
+<li>OSOYOO V1.3 Bouclier WIFI x 1</li>
+<li>OSOYOO Modèle X moteur amplificateur x 2</li>
+<li>Module Bluetooth OSOYOO HC02</li>
+<li>Boîte de batterie OSOYOO x 1</li>
+<li>18650 piles (3.7V) x 2 (Si vous achetez le kit sans les piles, cliquez dessus pour l'acheter séparément)</li>
+</ul>
+
+<h3>Spécifications:</h3>
+
+<div align="center">
+<img src="../../medias/images/mecanum_wheel_ dimensions-min.png" alt="">
+</div>
+
+<b>Maintenant, la dernière version des moteurs vient sans bouchons de protection comme l'image jointe. Le bouchon de protection du moteur se décolle facilement, nous enlevons donc ce bouchon.</b>
+
+<div align="center">
+<video width="1000" controls>
+  <source src="../../medias/videos/Mecanum Wheel Metal Car Robotic V1.3 Lesson1.mp4" type="video/mp4">
+  Your browser does not support HTML video.
+</video>
+</div>
+
+<h2 id="installationmaterielle">Installation matérielle</h2>
+<ul>
+<li><b>ÉTAPE1:</b> Installez le support métallique sur un châssis métallique avec des vis 16pcs M3.5*12, des bagues en caoutchouc M3.5 et des écrous M3.5.</li>
+<div align="center">
+<img src="../../medias/images/1.png" alt="" width="1000">
+</div>
+<li><b>ÉTAPE2:</b> Installation de vis 8pcs M3*6 selon la boîte rouge suivante.</li>
+<div align="center">
+<img src="../../medias/images/2.png" alt="" width="1000">
+</div>
+<li><b>ÉTAPE3:</b> Installez les vis à vérins sur le couplage al-alliage, veuillez serrer les vis pour fixer l'accouplement en alliage sur le moteur.
+L'arbre du moteur a une zone plate sur elle. Assurez-vous que le vis était positionné sur ce plat et que les deux vis sur l'arbre se sont serrées.</li>
+<div align="center">
+<img src="../../medias/images/3.png" alt="" width="1000">
+<img src="../../medias/images/4.png" alt="" width="1000">
+</div>
+<li><b>ÉTAPE4:</b> Installez les 4 roues de mécane sur un raccord en alliage avec 4pcs M2.5 * 10.</li>
+<div align="center">
+<img src="../../medias/images/5.png" alt="" width="1000">
+</div>
+<p>Il existe deux types de roues Mecunum, roue de Mecunum gauche et droite; la différence entre elles est l'orientation des rouleaux. Pour une roue mécunumale, comme indiqué ci-dessous, les rouleaux sont orientés de bas à droite vers le haut à gauche. Les rouleaux pour roues B sont installés de la manière opposée.</p>
+
+<p>Une configuration correcte nécessite que chacune des quatre roues soit réglée comme indiqué ci-dessous, où l’axe de rotation du rouleau supérieur de chaque roue pointe vers le centre de la plate-forme. Veuillez noter que toutes les analyses dynamiques et les codes préécrits sont basés sur cette configuration.</p>
+
+<div align="center">
+<img src="../../medias/images/6.png" alt="" width="1000">
+<img src="../../medias/images/6-1.png" alt="" width="1000">
+</div>
+
+<li><b>ÉTAPE5:</b> Installez les piliers en plastique 16pcs M3 et les vis sur châssis acrylique.</li>
+<div align="center">
+<img src="../../medias/images/6B1.png" alt="" width="1000">
+</div>
+<li><b>ÉTAPE6:</b> Installez 1pcs osoyoo Mega2560 board, 2pcs modèle x carte de conducteur de moteur et 1pcs mètre de tension sur châssis acrylique avec 12pcs M3 écrous en plastique.</li>
+<div align="center">
+<img src="../../medias/images/6B2.png" alt="" width="1000">
+</div>
+<li><b>ÉTAPE7:</b> Installez la boîte de batterie avec 4pcs M3x10 vis et écrous.</li>
+<div align="center">
+<img src="../../medias/images/6B3.png" alt="" width="1000">
+</div>
+<li><b>ÉTAPE8:</b> Installez le châssis acrylique sur châssis en métal.Veuillez noter l'avant et l'arrière du châssis acrylique et du châssis métallique.</li>
+<div align="center">
+<img src="../../medias/images/6B4.png" alt="" width="1000">
+</div>
+<li><b>ÉTAPE9:</b> Insérez le bouclier wifi OSOYOO dans la carte Arduino Mega2560 comme images suivantes.</li>
+<div align="center">
+<img src="../../medias/images/6B5.png" alt="" width="1000">
+</div>
+</ul>
+
+<h2 id="connexiondescircuits">Connexion des circuits</h2>
+
+<p>Avant de connecter des fils, assurez-vous d'avoir déjà inséré OSOYOO WIFI Shield sur la carte MEGA2560.</p>
+
+<ul>
+<li><b>ÉTAPE10:</b> connectez 4 moteurs à 2 modèles X carte de conducteur selon les images suivantes.</li>
+<div align="center">
+<img src="../../medias/images/7.png" alt="" width="1000">
+<img src="../../medias/images/8.png" alt="" width="1000">
+</div>
+<li><b>ÉTAPE11:</b> Modèle avant X carte IN1, IN2, IN3, broche IN4 connexion à D22, D24, D26, D28.</li>
+<div align="center">
+<img src="../../medias/images/9.png" alt="" width="1000">
+<img src="../../medias/images/9-1.png" alt="" width="1000">
+</div>
+<p>Attention:<br>Lorsque vous insérez/retirez la fiche de câble parallèle à 6 broches dans la prise mâle Model X 6 broches, veuillez maintenir le porte-goupille en plastique noir pour faire fonctionner. Ne faites jamais glisser les fils pour tirer la prise de la prise, sinon cela endommagera les fils.</p>
+<li><b>ÉTAPE12:</b> La carte de gauche du modèle X IN1, IN2, IN3, IN4 se connecte à D5, D6, D7, D8.</li>
+<div align="center">
+<img src="../../medias/images/10.png" alt="" width="1000">
+</div>
+<li><b>ÉTAPE13:</b> connecter le compteur de tension à la carte de conducteur de moteur modèle-x gauche avec câble femelle à femelle à femelle à 3 broches.</li>
+<div align="center">
+<img src="../../medias/images/11.png" alt="" width="">
+</div>
+<li><b>ÉTAPE14:</b> Connectez deux modèles x carte de conducteur de moteur avec câble femelle 2pin XH2.54, connectez le câble femelle XH2.54 et le câble DC de la boîte de batterie 18650 à la carte de conducteur de moteur de modèle droit x.</li>
+<div align="center">
+<img src="../../medias/images/12.png" alt="" width="1000">
+</div>
+
+<h2 id="installationlogicielle">Installation logicielle</h2>
+
+<p>Télécharger le fichier selon votre type de moteur:</p>
+
+<ul>
+<li>Moteur Type A: <a href="../../medias/codes/metal-2560-lesson1.zip" download>[Direct]</a></li>
+<li>Moteur Type B: <a href="../../medias/codes/metal-2560-lesson1-reverse.zip" download>[Direct]</a></li>
+</ul>
+
+<h2 id="commentjouer">Comment jouer</h2>
+
+<p>Déconnectez Arduino du PC, mettez la batterie dans la boîte de batterie. Lorsque vous mettez la voiture au sol et allumez l'interrupteur sur OSOYOO Uart WIFI shield V1.3 et l'interrupteur sur la boîte de batterie si vous installez le boîtier de batterie pour 18650.</p>
+<p>Moteur Type A :</p>
+<blockquote>
+La voiture devrait avant→Arrière→Tour gauche→Tour à droite→
+Retour en parallèle → Maj parallèle gauche→
+Diagonale de Gauche en Bas→ Diagonale droite→
+Diagonal gauche → Diagonal en bas à droite, puis arrêtez-vous.
+</blockquote>
+<p>Moteur Type B :</p>
+<blockquote id=="bottom">
+Retour en arrière→Avant→Vir à droite→Vir de gauche→
+Changement parallèle gauche→Droite parallèle →
+Diagonale droite→Down Diagonal gauche→
+Diagonale droite vers le bas→Diagonale gauche
+</blockquote>
+</main>
+</body>
+</html>
+

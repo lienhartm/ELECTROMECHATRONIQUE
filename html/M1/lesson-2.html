@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <!-- Encodage des caractères (indispensable pour les accents) -->
+  <meta charset="UTF-8">
+
+  <!-- Adaptation aux écrans mobiles (Responsive Design) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Titre affiché dans l'onglet du navigateur et sur Google -->
+    <title>OSOYOO</title>
+
+  <!-- Description affichée dans les résultats de recherche -->
+  <meta name="description" content="Courte description de votre page en 150 caractères maximum.">
+
+  <!-- Icône de l'onglet (Favicon) -->
+  <link rel="icon" type="image/png" href="favicon.png">
+
+    <!-- Lien vers votre feuille de style CSS -->
+    <link rel="stylesheet" href="../../css/styles.css">
+
+    <!-- Script JavaScript (chargé sans bloquer l'affichage de la page) -->
+    <script src="../../js/scripts.js" defer></script>
+</head>
+<body id="top">>
+
+    <header>
+      <div class="header">
+        <a href="https://osoyoo.store/fr-eu" target="_blank" ><img class="logo" src="../../medias/images/Logo.png" width="192"></a>
+        <a href="https://technistub.org/" target="_blank" ><img class="logo" src="../../medias/images/technistub.png" height="51"></a>
+      </div>
+      <div class="title">
+        <h1>Leçon 2 : Robot éviteur d'obstacles</h1>
+        <ol>
+          <li><a href="#objectif">Objectif</a></li>
+          <li><a href="#composantsetdispositifs">Composants et dispositifs</a></li>
+          <li><a href="#installationmaterielle">Installation matérielle</a></li>
+          <li><a href="#connexiondescircuits">Connexion des circuits</a></li>
+          <li><a href="#installationlogicielle">Installation logicielle</a></li>
+          <li><a href="#commentjouer">Comment jouer</a></li>
+        </ol>
+        <div class="information">
+          <div class="navigation" id="navigation"></div>
+          <div class="fix"><a href="">PRECEDENT</a> - <a href="#top">TOP</a> - <a href="intro.html" data-type="M1">RETOUR</a> - <a href="#bottom">BOTTOM</a> - <a href="">SUIVANT</a></div>
+        </div>
+      </div>
+    </header>
+
+<main>
+
+<h2 id="objectif">Objectif</h2>
+
+<p>Dans cette leçon, vous devez compléter la leçon 1 avant de continuer avec cette leçon. nous utilisons le module ultrasonique pour «voir» l’obstacle et mesurer la distance. Si la distance est inférieure à la valeur de seuil prédéfinie, le buzzer émettra un bip et la voiture se retournera automatiquement de l'obstacle.</p>
+
+<h2 id="composantsetdispositifs">Composants et dispositifs</h2>
+
+<ul>
+<li>OSOYOO Mecanum Roues Chassise de voiture robotique x 1 (2xleft-wheels/2xright-wheels and Motor x 4)</li>
+<li>Carte OSOYOO Mega2560 entièrement compatible avec Arduino x 1</li>
+<li>OSOYOO V1.0 bouclier WIFI x 1</li>
+<li>OSOYOO Modèle X moteur amplificateur x 2</li>
+<li>OSOYOO MG90 servo moteur x 1</li>
+<li>Module de capteur à ultrasons OSOYOO x1</li>
+<li>OSOYOO Support de montage</li>
+<li>OSOYOO Boîte de batterie x 1</li>
+<li>18650 Batteries(3.7V) x 2</li>
+</ul>
+
+<div align="center">
+<video width="1000" controls>
+  <source src="../../medias/videos/Mecanum Wheel Metal Car Robotic V1.3 Lesson2a.mp4" type="video/mp4">
+  Your browser does not support HTML video.
+</video>
+</div>
+
+<h2 id="installationmaterielle">Installation matérielle</h2>
+<p>Vous devez compléter la leçon 1 (assemblage de la voiture) avant de continuer cette leçon. Dans cette leçon à l'étape 3, nous ajouterons un servomoteur mg90 et à la voiture robotisée construite dans la leçon 1.</p>
+
+<ul>
+<li><b>ÉTAPE1:</b> Installer le module ultrasonique pour le support de montage avec 4pcs M1.4 * 8 vis et écrous M1.4.</li>
+<div align="center">
+<img src="../../medias/images/21.jpg" alt="" width="1000">
+</div>
+<li><b>ÉTAPE2:</b> descendre le châssis arcylique supérieur de la voiture, puis j'ai installé servo moteur à l'avant du châssis de la voiture supérieure avec 2pcs M2.2 * 8 vis auto-taraudeuses.</li>
+<div align="center">
+<img src="../../medias/images/22.jpg" alt="" width="1000">
+</div>
+<li><b>ÉTAPE3:</b> Installez le support de montage pour module ultrasonique sur servomoteur avec vis M2 * 4 auto-taraudage.</li>
+<div align="center">
+<img src="../../medias/images/23.jpg" alt="" width="1000">
+</div>
+<li><b>ÉTAPE4:</b> Installez à nouveau le châssis acrylique supérieur comme les images suivantes.</li>
+<div align="center">
+<img src="../../medias/images/24.jpg" alt="" width="1000">
+</div>
+<li><b>Étape5:</b> Vous devez compléter la leçon 1 (assemblage de la voiture) connexion de circuit. Il n'est pas nécessaire de changer quoi que ce soit, il suffit de garder la connexion de fil matériel telle qu'elle est.</li>
+<div align="center">
+<img src="../../medias/images/25.jpg" alt="" width="1000">
+</div>
+
+<h2 id="connexiondescircuits">Connexion des circuits</h2>
+
+<p>Si vous venez de terminer la leçon 1, veuillez conserver toutes les connexions de la leçon 1 comme elle est. Avant de connecter des fils, assurez-vous d'avoir déjà inséré OSOYOO WIFI Shield sur la carte MEGA2560.</p>
+
+<li><b>ÉTAPE6:</b> Connectez la tête de 3 broches Servo à n'importe quelle servo-sero de la carte Modèle X (jaune à S broche, rouge à 5v, bron à G broche), puis connectez une autre broche S à la carte WIFI D13.</li>
+<br>
+<i>(<b>Note:</b> Vous avez besoin de diviser 1 pcs de fils de saut mâle à femelle de notre paquet de fil de sautoir de 10 pc. Toute couleur du paquet sera ok. Le reste des fils sont comme des pièces de rechange pour les fils potentiellement cassés ou endommagés.)</i>
+
+<div align="center">
+<img src="../../medias/images/2C1.png" alt="" width="1000">
+</div>
+
+<li><b>ÉTAPE7:</b>Connectez VCC, Trig, Echo, GND de module ultrasonique à 5V, D30, D31, GND de panneau wifi avec 4 pcs de fils de saut mâle à femelle.</li>
+<br>
+<i>(<b>Note:</b> Vous avez besoin de diviser 4 pcs de fils de saut mâle à femelle de notre paquet de fil de sautoir de 10 pc. Toute couleur du paquet sera ok. Le reste des fils sont comme des pièces de rechange pour les fils potentiellement cassés ou endommagés.)</i>
+
+<div align="center">
+<img src="../../medias/images/2C2.png" alt="" width="1000">
+</div>
+
+<h2 id="installationlogicielle">Installation logicielle</h2>
+
+<p>Télécharger le fichier selon votre type de moteur:</p>
+
+<ul>
+<li>Moteur Type A: <a href="../../medias/codes/metal-2560-lesson2.zip" download>[Direct]</a></li>
+<li>Moteur Type B: <a href="../../medias/codes/metal-2560-lesson2-reverse.zip" download>[Direct]</a></li>
+</ul>
+
+<br>
+<li><b>ÉTAPE7:</b> Alignement de direction initial du capteur à ultrasons</li>
+
+<p>Après avoir allumé la batterie, le servo fera un certain mouvement et s'arrête finalement à une direction pendant 5 secondes.</p>
+
+<p>Pendant ces 5 premières secondes, vous devez vous assurer que le capteur ultrasonique (deux yeux) est orienté droit vers l'avant.</p>
+
+<p>S'il n'est pas droit en avant, vous devez éteindre la batterie immédiatement et retirer le capteur de servo, le réinstaller et le faire face à la direction droite vers l'avant comme suit l'image. Sinon, le programme d'évitement d'obstacles ne fonctionnera pas correctement.</p>
+
+<p>Après avoir réglé la direction du capteur, allumez à nouveau la batterie. Si sa direction n'est pas droite vers l'avant, éteignez la batterie et faites à nouveau l'alignement de direction.</p>
+</ul>
+<h2 id="commentjouer">Comment jouer</h2>
+
+<p>Si le module ultrasonique se tourne vers la position de vue avant, cela signifie que vous n'avez plus besoin d'ajuster la position du capteur. Il suffit d'attendre 5 secondes. Si aucun obstacle n'est détecté, la voiture va avancer. Si des obstacles sont détectés, la voiture s'arrête, le module ultrasonique tournera de droite à gauche pour détecter l'obstacle environnant. La voiture robotisée décidera de faire tourner à gauche, tourner à droite ou en arrière selon les données du capteur d'obstacles et notre algorithme d'évitement d'obstacles.</p>
+
+<p>Parfois, votre voiture peut avoir une collision et faire changer la position de votre capteur ultrasonique, vous devez vous rappeler de refaire l'alignement de la direction du capteur.</p>
+
+<p>La voiture robotisée décidera de faire tourner à gauche, tourner à droite ou en arrière selon les données du capteur d'obstacles et notre algorithme d'évitement d'obstacles. Parfois, votre voiture peut avoir une collision et faire changer la position de votre capteur ultrasonique, vous devez vous rappeler de refaire l'alignement de la direction du capteur.</p>
+
+<div align="center">
+<video width="1000" controls>
+  <source src="../../medias/videos/Mecanum Wheel Metal Car Robotic V1.3 Lesson2b.mp4" type="video/mp4">
+  Your browser does not support HTML video.
+</video>
+</div>
+
+<h3>Paramètres importants dans le fichier de croquis</h3>
+
+<p>Les paramètres suivants de la ligne 32 à 39 de mecanum-2560-lesson2.ino sont très importants pour faire du réglage de performance. Voir les commentaires dans les énoncés #define:</p>
+
+<pre class="code" id="bottom">
+#define FAST_SPEED 110 //La différence entre FAST_SPEED et SPEED détermine la légère netteté de rotation
+#définir la vitesse de déplacement de SPEED 80 //forward
+#définir TURN_SPEED 110 //Tourner la vitesse
+#define FORWARD_TIME 200 //FORWARD_TIME détermine la distance vers l'avant
+#define BACK_TIME 300 // détermine la distance de mouvement de retour
+#define TURN_TIME 250 //Détermine la netteté de rotation
+#définir OBSTACLE_LIMIT 30 //minimum distance en cm aux obstacles des deux côtés 
+(la voiture permettra une distance plus courte latérale)
+</pre>
+
+</main>
+</body>
+</html>
