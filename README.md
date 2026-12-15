@@ -56,7 +56,7 @@ Lien du site web software : [ARDUINO](https://docs.arduino.cc/software/ide/#ide-
 
 ## SEEED STUDIO
 
-![SEEEDSTUDIO](/medias/images/readme/)
+![SEEEDSTUDIO](/medias/images/readme/seeedstudio.png)
 
 Lien du site web marchand : [SEEEDSTUDIO](https://www.seeedstudio.com/)
 
