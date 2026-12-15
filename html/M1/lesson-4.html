@@ -42,12 +42,133 @@
         <div class="information">
           <div class="navigation" id="navigation"></div>
           <div class="sommaire">SOMMAIRE</div>
-          <div class="fix"><a href="#" id="prevBtn">PRECEDENT</a> - <a href="#top">TOP</a> - <a href="intro.html" data-type="M1">ACCUEIL</a> - <a href="#bottom">BOTTOM</a> - <a href="#" id="nextBtn">SUIVANT</a></div>
+          <div class="fix"><a href="#" id="prevBtn" data-type="M1">PRECEDENT</a> - <a href="#top">TOP</a> - <a href="intro.html" data-type="M1">ACCUEIL</a> - <a href="#bottom">BOTTOM</a> - <a href="#" id="nextBtn" data-type="M1">SUIVANT</a></div>
         </div>
       </div>
     </header>
 
 <main>
+
+<div align="center">
+<video width="1000" controls>
+  <source src="../../medias/videos/Mecanum Wheel Metal Car Robotic V1.3 Lesson4.mp4" type="video/mp4">
+  Your browser does not support HTML video.
+</video>
+</div>
+
+<h2 id="objectif">Objectif</h2>
+
+<p>Dans cette leçon, nous allons utiliser Mobile pour contrôler notre voiture robotisée et faire une imitation de conduite. Comme c’est une simulation de conduite, nous allons utiliser un volant virtuel et de l’équipement dans notre APP pour imiter leurs homologues en voiture réelle.</p>
+
+<h2 id="composantsetdispositifs">Composants et dispositifs</h2>
+
+<ul>
+<li>OSOYOO Mecanum Roues Châssis de voiture robotique x 1 (2x roues gauches/2x roues droites et moteur 4x)</li>
+<li>Carte OSOYOO Mega2560 entièrement compatible avec Arduino</li>
+<li>OSOYOO V1.0 Bouclier WIFI x 1</li>
+<li>OSOYOO Modèle X moteur amplificateur x 2</li>
+<li>Module Bluetooth OSOYOO HC02</li>
+<li>OSOYOO Boîte de batterie x 1</li>
+<li>18650 Batteries(3.7V) x 2</li>
+</ul>
+
+<h2 id="installationmaterielle">Installation matérielle</h2>
+
+<p>Vous devez compléter la leçon 1 (assemblage de la voiture) avant de continuer cette leçon.Pas besoin de changer quoi que ce soit, il suffit de garder la connexion de fil matériel telle qu'elle est.</p>
+
+<h2 id="connexiondescircuits">Connexion des circuits</h2>
+
+<ul>
+<li><b>ÉTAPE1:</b> Connectez B_TX et B_RX à D19 et D18.</li>
+<br>
+<i>(<b>Note:</b> Vous avez besoin de diviser 2 pcs de fils de saut mâle à femelle de notre paquet de fil de sautoir de 10 pc. Toute couleur du paquet sera ok. Le reste de 8 fils PCs sont comme des pièces de rechange pour les fils cassés ou endommagés potentiels.) </i>
+
+<div align="center">
+<img src="../../medias/images/41.png" alt="" width="1000">
+</div>
+
+<li><b>ÉTAPE2:</b> Bluetooth Module should be inserted into bluetooth 6-pin slot in OSOYOO WIFI Board</li>
+
+<div align="center">
+<img src="../../medias/images/42.png" alt="" width="1000">
+</div>
+
+<h2 id="installationlogicielle">Installation logicielle</h2>
+
+<p>Télécharger le fichier selon votre type de moteur:</p>
+
+<ul>
+<li>Moteur Type A: <a href="../../medias/codes/metal-2560-lesson3-5point.zip" download>[Direct]</a></li>
+<li>Moteur Type B: <a href="../../medias/codes/metal-2560-lesson3-5point-reverse.zip" download>[Direct]</a></li>
+</ul>
+
+<br>
+
+<b>APP mobile:</b>
+<p>Rendez-vous sur votre Google Play ou Apple APP store et recherchez le nom de l’APP « OSOYOO imitation drive », Téléchargez l’APP comme suit et installez-le dans votre téléphone intelligent.</p>
+
+<div align="center">
+<img src="../../medias/images/43.png" alt="" width="1000">
+</div>
+<ul>
+<li>Connectez HC-02 bluetooth dans un téléphone Android. Il y a un bouton dans Android APP: Lorsque vous cliquez sur ce bouton, vous verrez une liste d'appareils Bluetooth qui a été associée à votre APP. Sélectionnez l'appareil HC-02 pour connecter la voiture. Une fois que HC-02 est connecté, l'état Bluetooth passe de Déconnecté à Connecté. Vous ne pouvez contrôler votre voiture que lorsque Bluetooth est connecté.</li>
+<li>Connectez HC-02 bluetooth dans iPhone/iPad , cliquez simplement sur le bouton Connecter, un appareil HC-02 apparaîtra dans une liste de fenêtres contextuelles. Cliquez sur cet appareil HC-02 pour connecter le module Bluetooth à votre iPhone. Ensuite, le bouton Connect changera de nom pour Déconnecter.</li>
+</ul>
+<br>
+<b>Interface d'affichage</b>
+<div align="center">
+<img src="../../medias/images/44.png" alt="" width="1000">
+</div>
+
+<h2 id="commentjouer">Comment jouer</h2>
+
+<p>Alimentez le robot et ouvrez l'application.</p>
+<ol>
+<li>Connecter l'APP au module Bluetooth HC-02</li>
+
+<ul>
+<li><b>Connectez-vous avec un appareil Android:</b><br>Si vous utilisez un appareil Android et que vous n'avez pas jumelé le module Bluetooth avec votre téléphone portable, veuillez d'abord associer le module bluetooth avant d'ouvrir l'APP. Dans votre téléphone portable Setting->Bluetooth ,trouvez un périphérique Bluetooth appelé HC02, associez-le avec le mot de passe 1234. Une fois que le périphérique HC02 bluetooth est apparié, ouvrez l'APP. Cliquez sur BT Bouton de recherche pour connecter l'APP à l'appareil HC02.</li>
+<li><b>Connectez-vous avec un appareil iOS:</b>Si vous utilisez un appareil iOS, ouvrez simplement l'APP, cliquez sur le bouton Connexion, vous verrez une liste Bluetooth, sélectionnez l'appareil HC02 .</li>
+</ul>
+
+<li>Cliquez sur le commutateur de moteur pour démarrer / arrêter la voiture</li>
+
+<li>Cliquez sur Vitesse +/- bouton pour accélérer ou réduire la vitesse</li>
+
+<li>Faites pivoter le téléphone portable pour changer de direction (la roue de direction tournera pendant que vous tournez le téléphone).</li>
+
+<li>cliquez sur le bouton d'engrenage pour changer de vitesse en direction avant ou arrière.</li>
+
+<li>appuyez sur F1 à passer à gauche, F5 pour se déplacer vers la droite, F3 à la diagonale gauche, F4 à la diagonale droite.</li>
+</ol>
+
+<div align="center">
+<video width="1000" controls>
+  <source src="../../medias/videos/Mecanum Wheel Metal Car Robotic V1.3 Lesson4.mp4" type="video/mp4">
+  Your browser does not support HTML video.
+</video>
+</div>
+
+<h2>Note</h2>
+
+<p>Réglage de la vitesse du moteur pour de meilleures performances</p>
+
+<p>Pour obtenir un meilleur résultat de performance de fonctionnement, la puissance du moteur (vitesse) de la valeur doit être ajustée correctement par niveau de batterie. Si la puissance du moteur (vitesse) est trop élevée, votre voiture peut fonctionner trop vite et facile à se mettre hors de contrôle. Si la puissance du moteur (vitesse) est trop faible, la voiture pourrait même ne pas bouger.</p>
+
+<p>Pour ajuster la valeur de puissance du moteur, vous devez changer la ligne de 3 constantes 27,28,29 dans le fichier d'esquisse mecanum-2560-lesson4.ino:</p>
+<pre>
+#définir MIN_SPEED 50
+#définir TURN_SPEED 70
+#définir SLOW_TURN_SPEED 50
+#définir BACK_SPEED 60
+</pre>
+<p>MIN_SPEED est la puissance minimale nécessaire pour démarrer la voiture. Si lorsque la bascule du moteur APP est passée à RED, mais que votre voiture ne bouge pas, vous devez augmenter cette valeur, si la voiture fonctionne trop vite au moment du démarrage du moteur, vous devez réduire cette valeur.</p>
+
+<p>TURN_SPEED ET, SLOW_TURN_SPEED la valeur détermine la vitesse de rotation de votre voiture. Si votre voiture tourne trop vite, vous devez réduire ces deux valeurs, si vous tournez trop lentement ou ne tournez pas, augmentez ces deux valeurs. Faites toujours SLOW_TURN_SPEED environ 20 à 30 moins que la valeur TURN_SPEED.</p>
+
+<p>La valeur BACK_SPEED détermine la vitesse de fonctionnement arrière inverse.</p>
+
+<p id="bottom">Après que les batteries soient faibles, vous devrez peut-être augmenter la valeur de ces 3 constantes. Vous pouvez progressivement ajouter ou réduire 10 à chaque fois sur ces valeurs et comparer les valeurs qui ont les meilleures performances de suivi.</p>
 
 </main>
 </body>

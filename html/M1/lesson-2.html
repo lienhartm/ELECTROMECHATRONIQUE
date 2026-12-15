@@ -42,12 +42,19 @@
         <div class="information">
           <div class="navigation" id="navigation"></div>
           <div class="sommaire">SOMMAIRE</div>
-          <div class="fix"><a href="#" id="prevBtn">PRECEDENT</a> - <a href="#top">TOP</a> - <a href="intro.html" data-type="M1">ACCUEIL</a> - <a href="#bottom">BOTTOM</a> - <a href="#" id="nextBtn">SUIVANT</a></div>
+          <div class="fix"><a href="#" id="prevBtn" data-type="M1">PRECEDENT</a> - <a href="#top">TOP</a> - <a href="intro.html" data-type="M1">ACCUEIL</a> - <a href="#bottom">BOTTOM</a> - <a href="#" id="nextBtn" data-type="M1">SUIVANT</a></div>
         </div>
       </div>
     </header>
 
 <main>
+
+<div align="center">
+<video width="1000" controls>
+  <source src="../../medias/videos/Mecanum Wheel Metal Car Robotic V1.3 Lesson2a.mp4" type="video/mp4">
+  Your browser does not support HTML video.
+</video>
+</div>
 
 <h2 id="objectif">Objectif</h2>
 
@@ -66,13 +73,6 @@
 <li>OSOYOO Boîte de batterie x 1</li>
 <li>18650 Batteries(3.7V) x 2</li>
 </ul>
-
-<div align="center">
-<video width="1000" controls>
-  <source src="../../medias/videos/Mecanum Wheel Metal Car Robotic V1.3 Lesson2a.mp4" type="video/mp4">
-  Your browser does not support HTML video.
-</video>
-</div>
 
 <h2 id="installationmaterielle">Installation matérielle</h2>
 <p>Vous devez compléter la leçon 1 (assemblage de la voiture) avant de continuer cette leçon. Dans cette leçon à l'étape 3, nous ajouterons un servomoteur mg90 et à la voiture robotisée construite dans la leçon 1.</p>
@@ -158,7 +158,7 @@
 
 <p>Les paramètres suivants de la ligne 32 à 39 de mecanum-2560-lesson2.ino sont très importants pour faire du réglage de performance. Voir les commentaires dans les énoncés #define:</p>
 
-<pre class="code" id="bottom">
+<pre id="bottom">
 #define FAST_SPEED 110 //La différence entre FAST_SPEED et SPEED détermine la légère netteté de rotation
 #définir la vitesse de déplacement de SPEED 80 //forward
 #définir TURN_SPEED 110 //Tourner la vitesse

@@ -16,7 +16,6 @@ function openModal(x) {
     }
 }
 
-
 if (closeBtn) {    
     function closeModal() { 
         modal.classList.remove("show");

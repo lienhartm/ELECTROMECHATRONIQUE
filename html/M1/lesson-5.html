@@ -37,17 +37,212 @@
           <li><a href="#installationmaterielle">Installation matérielle</a></li>
           <li><a href="#connexiondescircuits">Connexion des circuits</a></li>
           <li><a href="#installationlogicielle">Installation logicielle</a></li>
-          <li><a href="#commentjouer">Comment jouer</a></li>
         </ol>
         <div class="information">
           <div class="navigation" id="navigation"></div>
           <div class="sommaire">SOMMAIRE</div>
-          <div class="fix"><a href="#" id="prevBtn">PRECEDENT</a> - <a href="#top">TOP</a> - <a href="intro.html" data-type="M1">ACCUEIL</a> - <a href="#bottom">BOTTOM</a> - <a href="#" id="nextBtn">SUIVANT</a></div>
+          <div class="fix"><a href="#" id="prevBtn" data-type="M1">PRECEDENT</a> - <a href="#top">TOP</a> - <a href="intro.html" data-type="M1">ACCUEIL</a> - <a href="#bottom">BOTTOM</a> - <a href="#" id="nextBtn" data-type="M1">SUIVANT</a></div>
         </div>
       </div>
     </header>
 
 <main>
+
+<div align="center">
+<video width="1000" controls>
+  <source src="../../medias/videos/Mecanum Wheel Metal Car Robotic V1.3 Lesson5.mp4" type="video/mp4">
+  Your browser does not support HTML video.
+</video>
+</div>
+
+<h2 id="objectif">Objectif</h2>
+
+<p>Dans ce projet, nous allons connecter Robot Car au WIFI et utiliser une application pour contrôler la voiture via Internet. Il s'agit d'une application typique de l'Internet des objets (IoT).</p>
+
+<h2 id="composantsetdispositifs">Composants et dispositifs</h2>
+
+<ul>
+<li>OSOYOO Mecanum Roues Châssis de voiture robotique x 1 (2x roues gauches/2x roues droites et moteur 4x)</li>
+<li>Carte OSOYOO Mega2560 entièrement compatible avec Arduino</li>
+<li>OSOYOO V1.0 Bouclier WIFI x 1</li>
+<li>OSOYOO Modèle X moteur amplificateur x 2</li>
+<li>OSOYOO Boîte de batterie x 1</li>
+<li>18650 Batteries(3.7V) x 2</li>
+</ul>
+
+<h2 id="installationmaterielle">Installation matérielle</h2>
+
+<p>Si vous terminez simplement toute la leçon 1 (assemblage de la voiture) et le lesson 4conducteur d'imitation bluetooth de la leçon 4 (, veuillez garder toutes les connexions de leçon comme elle est. Ensuite, branchez bluetooth de WIFI Shield.</p>
+
+<h2 id="connexiondescircuits">Connexion des circuits</h2>
+
+<ul>
+<li><b>ÉTAPE1:</b> Supprimer la connexion B_TX à D18 et B_RX à D19.</li>
+
+<li><b>ÉTAPE2:</b> Connectez E_RX à D18(TX1) et E_TX à D19(RX1).</li>
+<br>
+<i>(<b>Note:</b> Vous avez besoin de diviser 2 pcs de fils de saut mâle à femelle de notre paquet de fil de sautoir de 10 pc. Toute couleur du paquet sera ok. Le reste de 8 fils PCs sont comme des pièces de rechange pour les fils cassés ou endommagés potentiels.) </i>
+
+<div align="center">
+<img src="../../medias/images/51.png" alt="" width="1000">
+</div>
+
+<h2 id="installationlogicielle">Installation logicielle</h2>
+
+<p>Veuillez télécharger le fichier zip de la bibliothèque : <a href="../../medias/codes/WiFiEsp-master.zip" download>[Direct]</a></p>
+<p>Vous pouvez également télécharger l'application : <a href="../../medias/codes/udp-robot.apk" download>[Direct]</a></p>
+<p>Télécharger le fichier selon votre type de moteur:</p>
+
+<ul>
+<li>Moteur Type A: <a href="../../medias/codes/metal-2560-lesson3-5point.zip" download>[Direct]</a></li>
+<li>Moteur Type B: <a href="../../medias/codes/metal-2560-lesson3-5point-reverse.zip" download>[Direct]</a></li>
+</ul>
+<br>
+<li><b>ÉTAPE3:</b> Installation de l'APP-vous avez besoin de recherche "OSOYOO WIFI UDP Robot Car Controller" dans Google Play ou Apple Store, puis installez cette application.</li>
+
+<div align="center">
+<img src="../../medias/images/52.png" alt="" width="1000">
+</div>
+
+<li><b>ÉTAPE4:</b> Arduino Sketch code Installation:</li>
+
+<p>Décompressez le fichier téléchargé, entrez le dossier métal-2560-lesson5, vous verrez deux sous-dossiers: métal-2560-lesson5A et métal-2560-lesson5B</p>
+
+<p>Ces deux dossiers ont un programme pour deux modes WIFI: mode AP et mode STA. Les croquis Arduino pour ces deux modes sont différents. Expliquons ces deux modes un par un.</p>
+
+<h2>AP MODE</h2>
+
+<p>Lorsque vous travaillez en mode AP, notre voiture robot elle-même deviendra un hot spot WIFI. Notre téléphone portable peut se connecter à Robot Car en tant que client wifi. L'adresse IP de Robot est fixée à 192.168.4.1 et elle n'est pas connectée à WAN.</p>
+<ol>
+<li>Décompressez le fichier métal-2560-lesson5 et vous verrez un dossier nommé metal-2560-lesson5A, téléchargez le code dans Arduino.</li>
+
+<div align="center">
+<img src="../../medias/images/5AP1.png" alt="" width="1000">
+</div>
+
+<li>Ouvrez votre moniteur Arduino Serial, et vous verrez un résultat similaire en mode AP. Un nouveau SSID WIFI « osoyoo_robot » avec adresse IP 192.168.4.1 apparaîtra dans la fenêtre. Cela signifie que votre voiture Robot a un nom WIFI Hot Spot “osoyoo_robot” , son adresse IP est 192.168.4.1</li>
+
+<div align="center">
+<img src="../../medias/images/5AP2.png" alt="" width="1000">
+</div>
+
+<li>Maintenant, votre voiture Robot devient un point chaud WIFI et définit l'adresse IP comme «192.168.4.1» dans la section de réglage de votre APP.</li>
+
+<div align="center">
+<img src="../../medias/images/5AP3.png" alt="" width="1000">
+</div>
+
+<li>Connectez votre téléphone portable à “osoyoo_robot” wifi hot_spot, et vous pouvez utiliser le téléphone portable contrôler la voiture robot.</li>
+
+<div align="center">
+<img src="../../medias/images/5AP4.png" alt="" width="1000">
+</div>
+
+<li>(5) Vous pouvez cliquer sur les touches de direction ◄ ► ▲ ▼ pour faire bouger la voiture. Utilisez la touche pause «||» pour arrêter le mouvement de la voiture.<br>
+Cliquez sur Obstacle pour déplacer le côté gauche, cliquez sur Suivi pour déplacer le côté droit.<br>
+Cliquez sur F1 pour faire un mouvement diagonal en haut à gauche, cliquez sur F3 pour faire un mouvement diagonal en haut à droite<br>
+Cliquez sur F4 pour faire un mouvement diagonal arrière-gauche, cliquez sur F6 pour faire le mouvement diagonal arrière-droit.</li>
+<ol>
+
+<h2>STA MODE</h2>
+
+<p>En mode STA, la voiture robot ne fonctionne pas comme un hotspot wifi. Au lieu de cela, il deviendra un nœud Internet dans votre réseau local. Vous devez indiquer à Arduino qui esquisse ce qui est le SSID WIFI et le mot de passe de votre routeur local, puis Arduino parle au routeur et obtenir sa propre adresse IP LAN à partir du serveur DHCP. Vous pouvez utiliser Mobile APP pour accéder à l'adresse IP de la voiture robotisée et contrôler son mouvement.</p>
+
+<ol>
+<li>Décompressez le fichier métal-2560-lesson5 et vous verrez un dossier nommé metal-2560-lesson5B, puis chargez le code métal-2560-lesson5B.ino dans Arduino</li>
+
+<div align="center">
+<img src="../../medias/images/5STA1.png" alt="" width="1000">
+</div>
+
+<li>Vous devez changer le code Ligne 176 et Ligne 177 :<br><br>
+char ssid[] = “YOUR_ROUTER_SSID”; // remplacer cela par votre routeur wifi SSID<br>
+char pass[] = “YOUR_ROUTER_WIFI_PASSWORD”; // remplacer par votre mot de passe wifi</li>
+
+<div align="center">
+<img src="../../medias/images/5STA2.png" alt="" width="1000">
+</div>
+
+<li>Téléchargez le croquis sur Arduino. Enfin, cliquez sur la fenêtre du moniteur série dans le coin supérieur droit de l'IDE Arduino, vous verrez le résultat suivant:</li>
+
+<div align="center">
+<img src="../../medias/images/5STA3.png" alt="" width="1000">
+</div>
+
+<li>Dans ce mode, vous verrez une adresse IP qui est notre adresse IP LAN attribuée par mon routeur. Veuillez noter cette adresse IP et cliquer sur Configurer l'adresse IP du robot et définir cette adresse IP dans la section Paramètres de votre APP (pas besoin de modifier le port par défaut 8888 dans l'APP).</li>
+
+<div align="center">
+<img src="../../medias/images/5STA4.png" alt="" width="1000">
+</div>
+
+<li>Maintenant que votre voiture Robot est connectée à votre LAN, vous pouvez utiliser le téléphone portable sous le même LAN pour contrôler la voiture robotisée. Si votre APP est en WAN, vous devez vous rendre sur votre panneau de configuration du routeur, transférer l'adresse IP du port 80 vers le réseau local de voiture Robot, puis vous pouvez utiliser Router IP pour contrôler la voiture. Cette fonctionnalité fait de notre voiture robotisée un véritable appareil INTERNET DE LA CHOSE</li>
+
+<li>Vous pouvez cliquer sur les touches de direction ◄ ► ▲ ▼ pour faire bouger la voiture. Utilisez la touche pause «||» pour arrêter le mouvement de la voiture.<br>
+Cliquez sur Obstacle pour déplacer le côté gauche, cliquez sur Suivi pour déplacer le côté droit.<br>
+Cliquez sur F1 pour faire un mouvement diagonal en haut à gauche, cliquez sur F3 pour faire le mouvement diagonal supérieur droit.<br>
+Cliquez sur F4 pour faire un mouvement diagonal arrière-gauche, cliquez sur F6 pour faire le mouvement diagonal arrière-droit.</li>
+
+<h2>Note</h2>
+
+<p><b>FAQ sur l'application WIFI UDP et le code d'esquisse:</b></p>
+
+<ul>
+<li>Q1) Comment régler la vitesse de la voiture robot?<br>R: Si vous voulez changer les performances de vitesse de la voiture robotisée, s'il vous plaît suivre les paramètres dans la ligne 11 à 13:</li>
+<pre>
+#définir LA VITESSE 85
+#définir TURN_SPEED 90
+#définir SHIFT_SPEED 130
+</pre>
+<p>La valeur de la vitesse détermine la vitesse de déplacement vers l'avant</p>
+<p>La valeur TURN_SPEED détermine la vitesse de rotation</p>
+<p>La valeur SHIFT_SPEED détermine la vitesse de décalage parallèle</p>
+
+<li>Q 2)Que s'est-il passé lorsque vous appuyez sur les boutons dans OSOYOO WiFi UDP Robot Car APP?<br>R: Lorsque vous appuyez sur un bouton de l'APP, APP enverra un message à lettre unique via le protocole UDP à l'appareil cible (dans cet exemple, notre bouclier Arduino WIFI)</li>
+<br>
+      <div align="center">
+        <table border="1" width="900" cellspacing="4" cellpadding="4" align="center">
+          <tbody>
+            <tr><td align="center" valign="middle" height="50">bouton</td><td align="center" valign="middle" height="50">Message UDP</td></tr>
+            <tr><td align="center" valign="middle" height="50">F1</td><td align="center" valign="middle" height="50">F</td></tr>
+            <tr><td align="center" valign="middle" height="50">F2</td><td align="center" valign="middle" height="50">G</td></tr>
+            <tr><td align="center" valign="middle" height="50">F3</td><td align="center" valign="middle" height="50">H</td></tr>
+            <tr><td align="center" valign="middle" height="50">F4</td><td align="center" valign="middle" height="50">I</td></tr>
+            <tr><td align="center" valign="middle" height="50">F5</td><td align="center" valign="middle" height="50">J</td></tr>
+            <tr><td align="center" valign="middle" height="50">F6</td><td align="center" valign="middle" height="50">K</td></tr>
+            <tr><td align="center" valign="middle" height="50">▲</td><td align="center" valign="middle" height="50">A</td></tr>
+            <tr><td align="center" valign="middle" height="50">▼</td><td align="center" valign="middle" height="50">B</td></tr>
+            <tr><td align="center" valign="middle" height="50">►</td><td align="center" valign="middle" height="50">R</td></tr>
+            <tr><td align="center" valign="middle" height="50">◄</td><td align="center" valign="middle" height="50">L</td></tr>
+            <tr><td align="center" valign="middle" height="50">carré</td><td align="center" valign="middle" height="50">E</td></tr>
+            <tr><td align="center" valign="middle" height="50">obstacle</td><td align="center" valign="middle" height="50">O</td></tr>
+            <tr><td align="center" valign="middle" height="50">Suivi</td><td align="center" valign="middle" height="50">T</td></tr>
+          </body>
+        </table>
+      </div>
+        
+<li>Q3) Comment Arduino gère-t-il la commande UDP?<br><br>La ligne 230 à la ligne 245 dans le fichier mecanum-2560-lesson5A.ino sont les codes qui réagissent à la commande de téléphone portable. Par exemple, lorsque ▲ est pressé, selon la table Q1, une commande « A » de la lettre a été envoyée du téléphone portable à Arduino. La ligne 233 « A » .... déclaration fera que la voiture fera avancer la voiture.</li>
+<br>
+<pre id="bottom">
+char c=paquetBuffer[0];
+Interrupteur (c) //instructions de contrôle de série
+{  
+  cas 'A':go_advance(SPEED);;break;
+  cas 'L':left_turn(TURN_SPEED);break;
+  cas 'R':right_turn(TURN_SPEED);break;
+  cas 'B':go_back(SPEED);break;
+  cas 'E':stop_Stop();break;
+  cas 'F':left_shift(0,150,0,150);break; //left ahead
+  cas 'H':right_shift(180,0,150,0);break; //droit en avant
+  cas 'I':left_shift(150,0,150,0); break;//left back
+  cas 'K':right_shift(0,130,0,130); break;//right back
+  cas 'O':left_shift(200,150,150,200); break;//left shift
+  cas 'T':right_shift(200,200,200,200); break;//left shift
+  default:break;
+}
+</pre>
+</ul>
+</ol>
+</ul>
 
 </main>
 </body>

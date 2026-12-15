@@ -100,12 +100,6 @@ a {
   text-decoration: none;
 }
 
-pre.code {
-  font-family: OpenSans,Helvetica,Arial,sans-serif;
-  font-size: 20px;
-  line-height: 1.5em;
-}
-
 div[align="center"], div[align="center"]>img  {
   margin: 20px auto;
 }
