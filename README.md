@@ -4,7 +4,7 @@ Site web sur l'assemblage robotique d'un robot car.
 
 ## OSOYOO
 
-![OSOYOO](/OSOYOO/medias/images/readme/osoyoo.png)
+![OSOYOO](/medias/images/readme/osoyoo.png)
 
 Lien du site web tutoriel : [OSOYOO](https://osoyoo.com/)
 
@@ -15,7 +15,7 @@ Lien du site web marchand : [OSOYOO](https://osoyoo.store/fr-eu)
 
 ## YAHBOOM
 
-![YAHBOOM](/OSOYOO/medias/images/readme/yahboom.png)
+![YAHBOOM](/medias/images/readme/yahboom.png)
 
 Lien du site web tutoriel : [YAHBOOM](https://www.yahboom.net/)
 
@@ -28,7 +28,7 @@ Lien du site web marchand : [YAHBOOM](https://www.yahboom.store/)
 
 ## RASPBERRY PI
 
-![RASPBERRYPI](/OSOYOO/medias/images/readme/raspberry.png)
+![RASPBERRYPI](/medias/images/readme/raspberry.png)
 
 Lien du site web tutoriel : [RASPBERRYPI](https://www.raspberrypi.com/)
 
@@ -43,7 +43,7 @@ Lien du site software : [RASPBERRYPI](https://www.raspberrypi.com/software/)
 
 ## ARDUINO
 
-![ARDUINO](/OSOYOO/medias/images/readme/arduino.png)
+![ARDUINO](/medias/images/readme/arduino.png)
 
 Lien du site web tutoriel : [ARDUINO](https://docs.arduino.cc/tutorials/)
 
