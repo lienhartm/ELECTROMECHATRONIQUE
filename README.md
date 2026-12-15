@@ -53,3 +53,13 @@ Lien du site web software : [ARDUINO](https://docs.arduino.cc/software/ide/#ide-
 
 - [Mega 2560 Rev3](https://docs.arduino.cc/tutorials/mega-2560/getting-started/)
 - [UNO R4 Minima](https://docs.arduino.cc/hardware/uno-r4-minima/)
+
+## SEEED STUDIO
+
+![SEEEDSTUDIO](/medias/images/readme/)
+
+Lien du site web marchand : [SEEEDSTUDIO](https://www.seeedstudio.com/)
+
+- [Controller Project](https://www.hackster.io/RoboticWorx/build-a-universal-remote-controller-connects-to-anything-251026)
+- [ESP32S3 SENSE](https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/)
+
