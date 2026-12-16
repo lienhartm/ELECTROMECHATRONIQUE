@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <!-- Encodage des caractères (indispensable pour les accents) -->
+    <meta charset="UTF-8">
+
+    <!-- Adaptation aux écrans mobiles (Responsive Design) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Titre affiché dans l'onglet du navigateur et sur Google -->
+    <title>OSOYOO</title>
+
+    <!-- Description affichée dans les résultats de recherche -->
+    <meta name="description" content="Courte description de votre page en 150 caractères maximum.">
+
+    <!-- Icône de l'onglet (Favicon) -->
+    <link rel="icon" type="image/png" href="../../../medias/images/favicon.ico">
+
+    <!-- Lien vers votre feuille de style CSS -->
+    <link rel="stylesheet" href="../../../css/styles.css">
+
+    <!-- Script JavaScript (chargé sans bloquer l'affichage de la page) -->
+    <script src="../../../js/scripts.js" defer></script>
+  </head>
+
+  <body onload="openModal(sessionStorage.getItem('introduction'));" id="top">
+
+    <header>
+      <div class="header">
+        <a href="https://technistub.org/" target="_blank" ><img class="logo" src="../../../medias/images/technistub.png"></a>
+        <a href="https://osoyoo.store/fr-eu" target="_blank" ><img class="logo" src="../../../medias/images/readme/osoyoo.png"></a>
+        <a href="#" target="_blank" ><img class="logo" src="../../../medias/images/lm.png"></a>
+      </div>
+      <div class="title">
+        <h1>Voiture robot à roues Mecanum</h1>
+        <ol>
+          <li><a href="#apropsdosoyoo">À propos d'OSOYOO</a></li>
+          <li><a href="#aproposkit">À propos de ce kit</a></li>
+          <li><a href="#sommairetutoriel">Sommaire du tutoriel</a></li>
+          <li><a href="#serviceetsupport">Service client et support technique</a></li>
+          <li><a href="#revendeur">Revendeurs authorisés</a></li>
+        </ol>
+        <div class="information">
+          <div class="navigation" id="navigation"></div>
+          <div class="sommaire">SOMMAIRE</div>
+          <div class="fix"><a href="#" id="prevBtn" data-type="M1">PRECEDENT</a> - <a href="#top">TOP</a> - <a href="#" data-type="M1" id="accueil">ACCUEIL</a> - <a href="#bottom">BOTTOM</a> - <a href="#" id="nextBtn" data-type="M1">SUIVANT</a></div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+
+      <h3 id="apropsdosoyoo">À propos d'OSOYOO</h3>
+      <p>La marque OSOYOO appartient à Pinetree Electronics Ltd., un fournisseur canadien de produits scientifiques et fabricant de circuits électroniques, d'objets connectés (IoT), de systèmes autonomes embarqués, de domotique et d'accessoires compatibles Arduino.</p>
+      <p>Établie depuis 2009 à Vancouver (Canada), Pinetree Electronics Ltd. réunit des ingénieurs et des programmeurs qui savent combien il est important de concrétiser vos projets ! Tous les kits robotiques ne se valent pas : choisissez la vraie qualité et vous ne serez pas déçu.</p>
+      <b>Pour plus d'informations ou besoin de tutoriels sur les produits OSOYOO, veuillez visiter <a href="https://osoyoo.store/fr-eu" target="_blank" >www.osoyoo.com</a>.</b>
+
+      <h3 id="aproposkit">À propos de ces kits</h3>
+      <p>Les voitures robot à roues Mecanum OSOYOO pour Arduino ou Raspberry Pi allient défi, divertissement, découverte et apprentissage. Chaque kit est accompagné d'un tutoriel détaillé étape par étape, illustré d'images et d'explications claires, ainsi que de vidéos explicatives. Ils s'adressent à tous les niveaux de compétence, que vous soyez débutant, passionné ou professionnel.</p>
+
+      <h3 id="sommairetutoriel">Sommaire du tutoriel</h3>
+      
+      <h4>Châssis robotique en métal avec roues Mecanum (M1.0)</h4>
+      <p>Introduction générale: <a href="intro.html" data-type="M1">[Lien direct]</a></p>
+      <p>Montage du projets de voitures robotisées:</p>
+      <ul>
+          <li>Leçon 1 : Assemblage de voitures robots<a href="lesson-1.html" data-type="M1">[Lien direct]</a></li>
+          <li>Leçon 2 : Robot d'évitement d'obstacles<a href="lesson-2.html" data-type="M1">[Lien direct]</a></li>
+          <li>Leçon 3 : Suivi de ligne à 3 points<a href="https://osoyoo.com/2019/11/08/omni-direction-mecanum-wheel-robotic-kit-v1-lesson-3-obstacle-avoidance/" data-type="M1">[Lien direct]</a></li>
+          <li>Leçon 3 : Suivi de ligne à 5 points<a href="https://osoyoo.com/?p=36234" data-type="M1">[Lien direct]</a></li>
+          <li>Leçon 4 : Simulation de conduite via Bluetooth<a href="https://osoyoo.com/?p=30122" data-type="M1">[Lien direct]</a></li>
+          <li>Leçon 5 : Contrôle IoT via Wi-Fi par UDP<a href="https://osoyoo.com/?p=30424" data-type="M1">[Lien direct]</a></li>
+          <br>
+          <li>Utiliser un Raspberry Pi pour piloter un robot doté de roues omnidirectionnelles Mecanum <a href="https://osoyoo.com/2020/03/01/use-raspberry-pi-to-control-mecanum-omni-wheel-robot-car/" target="_blank" data-type="M1">[Lien direct]</a></li>
+          <li>Comment tester un encodeur moteur avec Arduino <a href="https://osoyoo.com/2019/11/08/how-to-test-motor-encoder-with-arduino/" target="_blank" data-type="M1">[Lien direct]</a></li>
+      </ul>
+      
+      <p>Tutoriel au format PDF: <a href="../../medias/documents/V1.3metal-mecanum.pdf" target="">[Lien direct]</a></p>
+      
+      <h4>Vidéos de OSOYOO:</h4>
+      
+      <ul>
+        <li>Vidéo de la chaîne OSOYOO : <a href="https://www.youtube.com/@osoyoo_product" target="_blank">[Lien direct]</a></li>
+        <li>Présentation du Mecanum Wheel Robotic <a href="https://www.youtube.com/watch?v=qJXrfNfkdi8&list=PLvCUFipQZCUvsflQzDBk7WEN_fv0JE2lB" target="_blank">[Lien direct]</a></li>
+        <li>Liste de lecture YOUTUBE de montage du kit de voiture robot OSOYOO M1 Metal Chassis Mecanum Wheel (réf: modèle ZZ012318MC) : <a href="https://osoyoo.com/manual/2020006000.html" target="_blank">[Lien direct]</a></li>
+      </ul>
+
+      <h3 id="serviceetsupport">Service client et support technique:</h3>
+      <p>Vous avez deux possibilités pour demander de l'aide : </p>
+      <ol>
+        <li>Laissez des commentaires sur notre tutoriel : <a href="https://osoyoo.com/?p=30022">[Lien direct]</a></li>
+        <li>envoyer un e-mail à <a href="mailto:support@osoyoo.info">support@osoyoo.info</a></li>
+      </ol>
+
+      <i>Nous garantissons que toutes les demandes recevront une réponse dans les 24 heures.</i>
+
+      <h3 id="revendeur">Revendeurs authorisés</h3>
+
+      <p><b>Voiture robot à roues Mecanum Pack complet (avec 18650 batteries) : </b> <a href="https://www.amazon.fr/dp/B082D18QVD/ref=as_li_ss_tl?__mk_fr_FR=%C3%85M%C3%85%C5%BD%C3%95%C3%91&keywords=robot+car+kit&qid=1577083609&sr=8-14&linkCode=ll1&tag=osoyoo0b-21&linkId=017ddc64647f3ccd6cae073c1abb7aad&language=fr_FR">[Lien direct]</a></p>
+
+      <ul id="bottom">
+        <li>18650 batteries (3.7V) x 2</li>
+        <li>Chargeur de batterie</li>
+      </ul>
+
+    </main>
+  </body>
+</html>
+

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <!-- Encodage des caractères (indispensable pour les accents) -->
+    <meta charset="UTF-8">
+
+    <!-- Adaptation aux écrans mobiles (Responsive Design) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Titre affiché dans l'onglet du navigateur et sur Google -->
+      <title>OSOYOO</title>
+
+    <!-- Description affichée dans les résultats de recherche -->
+    <meta name="description" content="Courte description de votre page en 150 caractères maximum.">
+
+    <!-- Icône de l'onglet (Favicon) -->
+    <link rel="icon" type="image/png" href="../../../medias/images/favicon.ico">
+
+    <!-- Lien vers votre feuille de style CSS -->
+    <link rel="stylesheet" href="../../../css/styles.css">
+
+    <!-- Script JavaScript (chargé sans bloquer l'affichage de la page) -->
+    <script src="../../../js/scripts.js" defer></script>
+  </head>
+
+  <body id="top">
+
+    <header>
+      <div class="header">
+        <a href="https://technistub.org/" target="_blank" ><img class="logo" src="../../../medias/images/technistub.png"></a>
+        <a href="https://osoyoo.store/fr-eu" target="_blank" ><img class="logo" src="../../../medias/images/readme/osoyoo.png"></a>
+        <a href="#" target="_blank" ><img class="logo" src="../../../medias/images/lm.png"></a>
+      </div>
+      <div class="title">
+        <h1>Leçon 3 B : Suivi de ligne à 5 points</h1>
+        <ol>
+          <li><a href="#objectif">Objectif</a></li>
+          <li><a href="#composantsetdispositifs">Composants et dispositifs</a></li>
+          <li><a href="#installationmaterielle">Installation matérielle</a></li>
+          <li><a href="#connexiondescircuits">Connexion des circuits</a></li>
+          <li><a href="#installationlogicielle">Installation logicielle</a></li>
+          <li><a href="#commentjouer">Comment jouer</a></li>
+        </ol>
+        <div class="information">
+          <div class="navigation" id="navigation"></div>
+          <div class="sommaire">SOMMAIRE</div>
+          <div class="fix"><a href="#" id="prevBtn" data-type="M1">PRECEDENT</a> - <a href="#top">TOP</a> - <a href="#" data-type="M1" id="accueil">ACCUEIL</a> - <a href="#bottom">BOTTOM</a> - <a href="#" id="nextBtn" data-type="M1">SUIVANT</a></div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+
+      <div align="center">
+        <video width="1000" controls>
+          <source src="../../../medias/videos/OSOYOO/M1/Mecanum Wheel Metal Car Robotic V1.3 Lesson3a.mp4" type="video/mp4">
+          Your browser does not support HTML video.
+        </video>
+      </div>
+
+      <h2 id="objectif">Objectif</h2>
+
+      <p>Dans cette leçon3, nous allons ajouter un module de capteur de suivi 5 points à la voiture robotique construite dans la leçon 1. Le logiciel de cette leçon lira les données du module de capteur de suivi à 5 points et guidera automatiquement la voiture intelligente pour se déplacer le long de la ligne de piste noire dans le sol blanc. </p>
+
+      <h2 id="composantsetdispositifs">Composants et dispositifs</h2>
+
+      <ul>
+        <li>OSOYOO Mecanum roues châssis de voiture robotisé x 1 (2x roues gauches/2x roues droites et Moteur x 4)</li>
+        <li>Carte OSOYOO Mega2560 entièrement compatible avec Arduino x 1</li>
+        <li>OSOYOO V1.3 bouclier WIFI x 1</li>
+        <li>OSOYOO Modèle X moteur amplificateur x 2</li>
+        <li>Module de capteur de suivi OSOYOO 5 points</li>
+        <li>OSOYOO Boîte de batterie x 1</li>
+        <li>18650 Batteries(3.7V) x 2 </li>
+      </ul>
+
+      <h2 id="installationmaterielle">Installation matérielle</h2>
+
+      <p>Vous devez remplir la leçon 1 (assemblage de la voiture), avant de poursuivre cette leçon.</p>
+
+      <ul>
+
+      <li><b>ÉTAPE1:</b> Installez 2pcs M3x40 piliers en cuivre avec 2pcs M3 vis et 2pcs M3 anneaux en caoutchouc comme les images suivantes.</li>
+
+      <div align="center">
+        <img src="../../../medias/images/OSOYOO/M1/3b1.png" alt="" width="1000">
+      </div>
+
+      <li><b>ÉTAPE2:</b> We will add a 5-Point tracking sensor module to the robotic car with M3x10 screws as the following pictures.</li>
+
+      <div align="center">
+        <img src="../../../medias/images/OSOYOO/M1/3b2.png" alt="" width="1000">
+      </div>
+
+      <h2 id="connexiondescircuits">Connexion des circuits</h2>
+
+      <p>Commencez l'installation à partir de l'état précédent de la leçon 1 . Si vous avez installé la leçon 1, il n'est pas nécessaire de changer quoi que ce soit, gardez simplement la connexion de fil matériel telle qu'elle est.</p>
+
+      <li><b>ÉTAPE3:</b> Connectez la carte de capteur de suivi à 5 points au bouclier WIFI selon l'image suivante.</li>
+
+      <p>Connectez la broche GND du module de capteur de suivi à GND de bouclier wifi;</p>
+      <p>Connectez la broche VCC du module de capteur de suivi à 5V de bouclier wifi;</p>
+      <p>Connectez les broches IR1,IR2,IR3,IR4,IR5 à A4, A3, A2,A1,A0 avec 7 broches femelle à câble femelle comme le montre la photo suivante (Rappelez-vous: NE retirez pas les fils existants installés dans la leçon 1).</p>
+
+      <div align="center">
+        <img src="../../../medias/images/OSOYOO/M1/3b3.png" alt="" width="1000">
+      </div>
+
+      <h2 id="installationlogicielle">Installation logicielle</h2>
+
+      <p>Télécharger le fichier selon votre type de moteur:</p>
+
+      <ul>
+        <li>Moteur Type A: <a href="../../../medias/codes/OSOYOO/M1/metal-2560-lesson3-5point.zip" download>[Direct]</a></li>
+        <li>Moteur Type B: <a href="../../../medias/codes/OSOYOO/M1/metal-2560-lesson3-5point-reverse.zip" download>[Direct]</a></li>
+      </ul>
+
+      <br>
+
+      <li><b>ÉTAPE4:</b> Ajustez la sensibilité des modules de capteur de suivi. Allumez et maintenez la voiture et ajustez le potentiomètre sur le capteur de suivi avec tournevis croisé jusqu'à ce que vous obteniez le meilleur état de sensibilité: le signal indique que la lumière LED s'éteindra lorsque le capteur est au-dessus du sol blanc, et le signal LED s'allumera lorsque le capteur est au-dessus de la voie noire.</li>
+
+      <h2 id="commentjouer">Comment jouer</h2>
+
+      <p>Préparer une piste noire (la largeur de la piste noire doit être comprise entre 20mm et 30mm) en sol blanc. Veuillez noter que l’angle de piste de la courbure ne peut pas être trop pointu sinon la voiture sortira de la piste.</p>
+      <p>Allumez la voiture et mettez le milieu du module de capteur de suivi face à la piste noire, puis la voiture se déplacera automatiquement le long de la piste noire.</p>
+
+      <div align="center">
+        <video width="1000" controls>
+          <source src="../../../medias/videos/OSOYOO/M1/Mecanum Wheel Metal Car Robotic V1.3 Lesson3b.mp4" type="video/mp4">
+          Your browser does not support HTML video.
+        </video>
+      </div>
+
+      <b>Paramètres importants dans le fichier de croquis</b>
+      :
+      <i>Réglage de la vitesse du moteur pour de meilleures performances de suivi</i>
+
+      <p>Pour obtenir un meilleur résultat de performance de suivi, la puissance du moteur (vitesse) de la valeur doit être ajustée correctement par niveau de batterie. Si la puissance du moteur (vitesse) est trop élevée, votre voiture peut fonctionner trop vite et facile à sortir de la piste. Si la puissance du moteur (vitesse) est trop faible, la voiture pourrait même ne pas bouger.</p>
+      <p>Pour ajuster la valeur de puissance du moteur, vous devez changer les 3 constantes: MID_SPEED, HIGH_SPEED, LOW_SPEED dans la ligne 13,14,15 dans le fichier d'esquisse mecanum-2560-lesson3.ino. Leurs valeurs par défaut sont 70,80,60 qui sont bonnes lorsque les batteries sont complètement chargées.</p>
+      <p id="bottom">Après que les batteries soient faibles, vous devrez peut-être augmenter la valeur de ces 3 constantes. Vous pouvez progressivement ajouter ou réduire 10 à chaque fois sur ces valeurs et comparer les valeurs qui ont les meilleures performances de suivi.</p>
+
+      </ul>
+    </main>
+  </body>
+</html>

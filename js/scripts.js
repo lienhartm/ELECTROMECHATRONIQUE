@@ -2,8 +2,11 @@
 // initialisation
 // -------------------------
 const nomFichier = window.location.pathname.split("/").pop();
+const type = window.location.pathname.split("/")[3];
 const modal = document.getElementById("modal");
 const closeBtn = document.getElementById("closeBtn");
+
+console.log(type);
 
 // -------------------------
 // modal information
@@ -64,38 +67,48 @@ if (nomFichier === "" || nomFichier === "index.html") {
   sessionStorage.setItem("n", numero);
 }
 
-//console.table(sessionStorage);
+console.table(sessionStorage);
 
 // -------------------------
 // website navigation display
 // -------------------------
 function navigationWebSite() {
   const navDiv = document.getElementById("navigation");
-  if (!navDiv) return; // Arrête la fonction si la div n'existe pas sur la page
+  if (!navDiv) return;
 
-  let chemin = ""; // Variable texte pour construire le fil d'Ariane
+  const intro = sessionStorage.getItem("introduction");
+  const type = sessionStorage.getItem("type");
+  const page = sessionStorage.getItem("page");
 
-  if (sessionStorage.getItem("introduction") === "true" && sessionStorage.getItem("page") === "index") {
-    chemin += '> Accueil';
-  } else if (sessionStorage.getItem("introduction") === "true" && sessionStorage.getItem("page") !== "index") {
-    chemin += '> ' + '<a href="../../">Accueil</a>';
+  let chemin = "";
+
+  // 1. Lien Accueil
+  if (intro === "true") {
+    if (page === "index") {
+      chemin += "> Accueil";
+    } else {
+      chemin += '> <a href="../../">Accueil</a>';
+    }
   }
 
-  if (sessionStorage.getItem("type") !== "null") {
-    chemin += (chemin ? " > " : "") + `<a href="intro.html">${sessionStorage.getItem("type")}</a>`;
+  // 2. Modèle (M1 / M2) - parenthèse corrigée et vérification complète de null
+  if (type && type !== "null" && page !== "index") {
+    chemin += (chemin ? " > " : "") + `<a href="intro.html">${type}</a>`;
   }
 
-  if (sessionStorage.getItem("page") !== "null" && sessionStorage.getItem("page") === "intro") {
-    chemin += (chemin ? " > " : "") + "Introduction";
-  } else if (sessionStorage.getItem("page") !== "null" && sessionStorage.getItem("page") === "index") {
-    chemin += "";
-  } else if (sessionStorage.getItem("page") !== "null" && sessionStorage.getItem("page") !== "intro") {
-    chemin += (chemin ? " > " : "") + sessionStorage.getItem("page");
+  // 3. Page actuelle (hors accueil)
+  if (page && page !== "null" && page !== "index") {
+    if (page === "intro") {
+      chemin += (chemin ? " > " : "") + "Introduction";
+    } else {
+      chemin += (chemin ? " > " : "") + page;
+    }
   }
 
-  // Injection du texte final dans la balise HTML
   navDiv.innerHTML = chemin;
 }
+
+navigationWebSite();
 
 // Appel automatique de la fonction au chargement
 navigationWebSite();
@@ -106,10 +119,17 @@ navigationWebSite();
 function mettreAJourPagination() {
   const prevBtn = document.getElementById("prevBtn");
   const nextBtn = document.getElementById("nextBtn");
-  if (!prevBtn || !nextBtn) return;
+  const accueil = document.getElementById("accueil");
+  if (!prevBtn || !nextBtn || !accueil) return;
+  
+accueil.addEventListener("click", () => {
+  //location.assign("https://github.com/lienhartm/OSOYOO");
+  location.assign("http://localhost/OSOYOO/");
+});
 
   // 1. Liste exacte des pages dans l'ordre chronologique
   const pages = [
+    "index.html",
     "intro.html",
     "lesson-1.html",
     "lesson-2.html",
