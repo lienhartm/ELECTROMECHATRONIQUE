@@ -240,7 +240,7 @@ Très proche de Seeed Studio et Waveshare, célèbre pour ses capteurs industrie
 
 Spécialiste des extensions créatives et robotiques pour Raspberry Pi et Raspberry Pi Pico (écrans, contrôleurs moteurs, robots sur chenilles).
 
-![PIMORONI]()
+![PIMORONI](/medias/images/readme/pimoroni.png)
 
 * **Site web marchand** : [Pimoroni](https://shop.pimoroni.com/en-eu)
 * **Site web tutoriels** : [Pimoroni Learn](https://learn.pimoroni.com/)
@@ -251,7 +251,7 @@ Spécialiste des extensions créatives et robotiques pour Raspberry Pi et Raspbe
 
 Contrairement aux fabricants ci-dessus, c'est la plus grande communauté mondiale de partage de projets matériels, sponsorisée par tous les acteurs de l'électronique (Arduino, Espressif, Seeed, M5Stack y publient leurs concours et tutoriels officiels).
 
-![HACKSTER.IO]()
+![HACKSTER.IO](/medias/images/readme/hacksterio.png)
 
 * **Plateforme communautaire** : [Hackster.io](https://www.hackster.io/)
 
