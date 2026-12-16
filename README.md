@@ -14,8 +14,8 @@ Site web et répertoire technique sur l'assemblage robotique, l'électronique em
 * **Site web marchand :** [OSOYOO Store](https://osoyoo.store)
 
 **Ressources & Kits :**
-* M1.0 Mecanum Wheel Metal Chassis Robotic : [WEB](https://osoyoo.com/category/osoyoo-robot-car-kit/m1-0-mecanum-wheel-metal-chassis-robotic/) - [GIT](/html/M1/index.html)
-* M2.0 Mecanum Wheel Metal Chassis Robotic : [WEB](https://osoyoo.com/category/osoyoo-robot-car-kit/m2-0-mecanum-wheel-metal-chassis-robotic/) - [GIT](/html/M2/index.html)
+* M1.0 Mecanum Wheel Metal Chassis Robotic : [WEB](https://osoyoo.com/category/osoyoo-robot-car-kit/m1-0-mecanum-wheel-metal-chassis-robotic/) - [GIT](https://github.com/lienhartm/ELECTROMECHATRONIQUE/html/OSOYOO/M1/index.html)
+* M2.0 Mecanum Wheel Metal Chassis Robotic : [WEB](https://osoyoo.com/category/osoyoo-robot-car-kit/m2-0-mecanum-wheel-metal-chassis-robotic/) - [GIT](https://github.com/lienhartm/ELECTROMECHATRONIQUE/html/OSOYOO/M2/index.html)
 
 ---
 
