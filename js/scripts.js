@@ -123,7 +123,7 @@ function mettreAJourPagination() {
   if (!prevBtn || !nextBtn || !accueil) return;
   
 accueil.addEventListener("click", () => {
-  //location.assign("https://github.com/lienhartm/OSOYOO");
+  //location.assign("https://github.com/lienhartm/ELECTROMECHATRONIQUE");
   location.assign("http://localhost/OSOYOO/");
 });
 
