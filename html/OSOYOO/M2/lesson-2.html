@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <!-- Encodage des caractères (indispensable pour les accents) -->
+    <meta charset="UTF-8">
+
+    <!-- Adaptation aux écrans mobiles (Responsive Design) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Titre affiché dans l'onglet du navigateur et sur Google -->
+    <title>OSOYOO</title>
+
+    <!-- Description affichée dans les résultats de recherche -->
+    <meta name="description" content="Courte description de votre page en 150 caractères maximum.">
+
+    <!-- Icône de l'onglet (Favicon) -->
+    <link rel="icon" type="image/png" href="../../../medias/images/favicon.ico">
+
+    <!-- Lien vers votre feuille de style CSS -->
+    <link rel="stylesheet" href="../../../css/styles.css">
+
+    <!-- Script JavaScript (chargé sans bloquer l'affichage de la page) -->
+    <script src="../../../js/scripts.js" defer></script>
+  </head>
+
+  <body id="top">
+
+    <header>
+      <div class="header">
+        <a href="https://technistub.org/" target="_blank" ><img class="logo" src="../../../medias/images/technistub.png"></a>
+        <a href="https://osoyoo.store/fr-eu" target="_blank" ><img class="logo" src="../../../medias/images/readme/osoyoo.png"></a>
+        <a href="#" target="_blank" ><img class="logo" src="../../../medias/images/lm.png"></a>
+      </div>
+      <div class="title">
+        <h1>Leçon 2: Robot d'évitement d'obstacle</h1>
+        <ol>
+          <li><a href="#objectif">Objectif</a></li>
+          <li><a href="#composantsetdispositifs">Composants et dispositifs</a></li>
+          <li><a href="#installationmaterielle">Installation matérielle</a></li>
+          <li><a href="#connexiondescircuits">Connexion des circuits</a></li>
+          <li><a href="#installationlogicielle">Installation logicielle</a></li>
+          <li><a href="#commentjouer">Comment jouer</a></li>
+        </ol>
+        <div class="information">
+          <div class="navigation" id="navigation"></div>
+          <div class="sommaire">SOMMAIRE</div>
+          <div class="fix"><a href="#" id="prevBtn" data-type="M1">PRECEDENT</a> - <a href="#top">TOP</a> - <a href="#" data-type="M1" id="accueil">ACCUEIL</a> - <a href="#bottom">BOTTOM</a> - <a href="#" id="nextBtn" data-type="M1">SUIVANT</a></div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+    
+      <div align="center">
+        <video width="1000" controls>
+          <source src="../../../medias/videos/OSOYOO/M2/M2.0 Mecanum Wheel Metal Car Robotic Lesson2.mp4" type="video/mp4">
+          Your browser does not support HTML video.
+        </video>
+      </div>
+
+      <h2 id="#objectif">Objectif</h2>
+
+      <p>Dans cette leçon, vous devez compléter la leçon 1 avant de poursuivre cette leçon. Nous utilisons le module ultrasonique pour « voir » l’obstacle et mesurer la distance. Si la distance est inférieure à la valeur de seuil prédéfinie, le buzzer émettra un bip et la voiture se retournera automatiquement de l'obstacle.</p>
+      
+      <h2 id="#composantsetdispositifs">Composants et dispositifs</h2>
+
+      <ul>
+        <li>OSOYOO Mecanum Roues Chassise de voiture robotique x 1 (2xleft-wheels/2xright-wheels and Motor x 4)</li>
+        <li>Carte OSOYOO Mega2560, entièrement compatible avec Arduino x 1</li>
+        <li>OSOYOO Wi-Fi bouclier x 1</li>
+        <li>OSOYOO Modèle Y moteur moteur x 1</li>
+        <li>OSOYOO MG90 servo moteur x 1</li>
+        <li>Module de capteur à ultrasons OSOYOO x1</li>
+        <li>Porte-support à ultrasons OSOYOO</li>
+        <li>OSOYOO Boîte de batterie x 1</li>
+        <li>OSOYOO 3pin femelle à femelle jumper fil x1</li>
+        <li>OSOYOO 6pin mâle à femelle jumper fil x2</li>
+        <li>OSOYOO 2 broches XH.25 femelle à femelle x1</li>
+        <li>OSOYOO 10 broches jumper fil mâle à femelle x1</li>
+        <li>18650 Batteries(3.7V) x 2</li>
+      </ul>
+
+      <h2 id="#installationmaterielle">Installation matérielle</h2>
+      
+      <p>Vous devez compléter la leçon 1 (assemblage de la voiture) avant de continuer cette leçon.Dans cette leçon3, nous ajouterons un servomoteur mg90 et à la voiture robotisée construite dans la leçon 1.</p>
+
+      <ul>
+        <li><b>ÉTAPE1:</b> Installez le module ultrasonique pour monter le support avec 4pcs M1.4 * 8 vis et M1.4 écrous</li>
+
+        <div align="center">
+          <img src="../../../medias/images/OSOYOO/M2/m2-21.png" alt="" width="1000">
+        </div>
+        
+        <li><b>ÉTAPE2:</b> Installez le support de montage pour module ultrasonique sur servomoteur avec vis auto-taraudage M2 * 4.</li>
+
+        <div align="center">
+          <img src="../../../medias/images/OSOYOO/M2/m2-22.png" alt="" width="1000">
+        </div>
+        
+        <h2 id="#connexiondescircuits">Connexion des circuits</h2>
+      
+        <p>Vous devez compléter la leçon 1 (assemblage de la voiture) connexion de circuit. Pas besoin de changer quoi que ce soit, il suffit de garder la connexion de fil matériel telle qu'elle est.
+        
+        <li><b>ÉTAPE3:</b> S'il vous plaît garder toutes les connexions de la leçon 1 telles qu'elles sont. Avant de connecter des fils, assurez-vous que vous avez connecté le servomoteur SG90 au modèle Y board et OSOYOO Uart Wi-Fi bouclier comme suit.</li>
+
+        <br>
+        
+        <i>(<b>Note:</b> Vous devez diviser 1 pcs de fils de saut mâle à femelle à partir de notre paquet de fil de saut de 10 pc. Toute couleur du paquet sera ok. Les fils de repos sont comme des pièces de rechange pour les fils cassés ou endommagés potentiels.)</i>
+        
+        <div align="center">
+          <img src="../../../medias/images/OSOYOO/M2/m2-23.png" alt="" width="1000">
+        </div>
+        
+        <li><b>ÉTAPE4:</b> Connectez VCC, Trig, Echo, GND de module ultrasonique à 5V, D30, D31, GND de bouclier Wi-Fi avec 4 pcs de fils de sautoir mâle à femelle.</li>
+
+        <br>
+        
+        <i>(<b>Note:</b> Vous devez diviser 4 pcs de fils de saut mâle à femelle à partir de notre paquet de fil de sautoir de 10 pc. Toute couleur du paquet sera ok. Les fils de repos sont comme des pièces de rechange pour les fils cassés ou endommagés potentiels.)</i>
+        
+        <div align="center">
+          <img src="../../../medias/images/OSOYOO/M2/m2-24.png" alt="" width="1000">
+        </div>
+
+        <h2 id="#installationlogicielle">Installation logicielle</h2>
+        
+        <p>Télécharger le fichier selon votre type de moteur:</p>
+
+        <ul>
+          <li>Fichier: <a href="../../../medias/codes/OSOYOO/M2/m2-lesson2.zip" download>[Direct]</a></li>
+        </ul>
+        
+        <br>
+                
+        <li><b>ÉTAPE5:</b> Alignement de direction initial du capteur à ultrasons</li>
+
+        <p>Après avoir allumé la batterie, le servo fera un certain mouvement et s'arrête finalement à une direction pendant 5 secondes.</p>
+        <p>Pendant ces 5 premières secondes, vous devez vous assurer que le capteur ultrasonique (deux yeux) est orienté droit vers l'avant.</p>
+        <p>S'il n'est pas droit en avant, vous devez éteindre la batterie immédiatement et retirer le capteur de servo, le réinstaller et le faire face à la direction droite vers l'avant comme suit l'image. Sinon, le programme d'évitement des obstacles ne fonctionnera pas correctement.</p>
+        <p>Après avoir réglé la direction du capteur, allumez à nouveau la batterie. Si sa direction n'est pas droite vers l'avant, éteignez la batterie et faites à nouveau l'alignement de direction.</p>
+        
+        <div align="center">
+          <img src="../../../medias/images/OSOYOO/M2/m2-25.png" alt="" width="1000">
+        </div>
+        
+        <h2 id="#commentjouer">Comment jouer</h2>
+        
+        <p>Si le module ultrasonique se tourne vers la position de vue avant, cela signifie que vous n’avez plus besoin d’ajuster la position du capteur. Il suffit d'attendre 5 secondes. Si aucun obstacle n'est détecté, la voiture va avancer. Si des obstacles sont détectés, la voiture s'arrête, le module ultrasonique tournera de droite à gauche pour détecter l'obstacle environnant. La voiture robotisée décidera de faire tourner à gauche, tourner à droite ou en arrière selon les données du capteur d'obstacles et notre algorithme d'évitement d'obstacles.</p>
+
+        <p>Parfois, votre voiture peut avoir une collision et faire changer la position de votre capteur ultrasonique, vous devez vous rappeler de refaire l'alignement de la direction du capteur.</p>
+
+        <p>La voiture robotisée décidera de faire tourner à gauche, tourner à droite ou en arrière selon les données du capteur d'obstacles et notre algorithme d'évitement d'obstacles. Parfois, votre voiture peut avoir une collision et faire changer la position de votre capteur ultrasonique, vous devez vous rappeler de refaire l'alignement de la direction du capteur.
+        Paramètres importants dans le fichier de croquis</p>
+
+        <p>Les paramètres suivants de la ligne 35 à 39 de m2-lesson2.ino sont très importants pour faire du réglage de la performance. Voir les commentaires dans les énoncés #define:</p>
+        <pre>
+        #définir FAST_SPEED 170 //les deux côtés de la vitesse du moteur
+        #définir la vitesse 100 //les deux côtés de la vitesse du moteur
+        #définir TURN_SPEED 150 //les deux côtés de la vitesse du moteur
+        #define BACK_SPEED1 150 //rack speed
+        #define BACK_SPEED2 100 //rack speed
+        </pre>
+        
+      </ul>
+    </main>
+  </body>
+</html>

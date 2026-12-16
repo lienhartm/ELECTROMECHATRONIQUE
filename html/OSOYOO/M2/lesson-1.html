@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <!-- Encodage des caractères (indispensable pour les accents) -->
+    <meta charset="UTF-8">
+
+    <!-- Adaptation aux écrans mobiles (Responsive Design) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Titre affiché dans l'onglet du navigateur et sur Google -->
+    <title>OSOYOO</title>
+
+    <!-- Description affichée dans les résultats de recherche -->
+    <meta name="description" content="Courte description de votre page en 150 caractères maximum.">
+
+    <!-- Icône de l'onglet (Favicon) -->
+    <link rel="icon" type="image/png" href="../../../medias/images/favicon.ico">
+
+    <!-- Lien vers votre feuille de style CSS -->
+    <link rel="stylesheet" href="../../../css/styles.css">
+
+    <!-- Script JavaScript (chargé sans bloquer l'affichage de la page) -->
+    <script src="../../../js/scripts.js" defer></script>
+  </head>
+
+  <body id="top">
+
+    <header>
+      <div class="header">
+        <a href="https://technistub.org/" target="_blank" ><img class="logo" src="../../../medias/images/technistub.png"></a>
+        <a href="https://osoyoo.store/fr-eu" target="_blank" ><img class="logo" src="../../../medias/images/readme/osoyoo.png"></a>
+        <a href="#" target="_blank" ><img class="logo" src="../../../medias/images/lm.png"></a>
+      </div>
+      <div class="title">
+        <h1>Lesson1: Ensemble de voiture robotisée</h1>
+        <ol>
+          <li><a href="#objectif">Objectif</a></li>
+          <li><a href="#composantsetdispositifs">Composants et dispositifs</a></li>
+          <li><a href="#installationmaterielle">Installation matérielle</a></li>
+          <li><a href="#connexiondescircuits">Connexion des circuits</a></li>
+          <li><a href="#installationlogicielle">Installation logicielle</a></li>
+          <li><a href="#commentjouer">Comment jouer</a></li>
+          <li><a href="#resolutiondesproblemes">Résolution des problèmes</a></li>
+        </ol>
+        <div class="information">
+          <div class="navigation" id="navigation"></div>
+          <div class="sommaire">SOMMAIRE</div>
+          <div class="fix"><a href="#" id="prevBtn" data-type="M1">PRECEDENT</a> - <a href="#top">TOP</a> - <a href="#" data-type="M1" id="accueil">ACCUEIL</a> - <a href="#bottom">BOTTOM</a> - <a href="#" id="nextBtn" data-type="M1">SUIVANT</a></div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+    
+      <div align="center">
+        <video width="1000" controls>
+          <source src="../../../medias/videos/OSOYOO/M2/M2.0 Mecanum Wheel Metal Car Robotic Lesson1.mp4" type="video/mp4">
+          Your browser does not support HTML video.
+        </video>
+      </div>
+    
+      <h2 id="objectif">Objectif</h2>
+      
+      <p>Les mono-roues Mecanum sont une technologie puissante qui permet à une voiture robotisée de se déplacer dans n'importe quelle direction, y compris le mouvement latéral vers la gauche et la droite.</p>
+      <p>Dans ce projet, nous allons démontrer comment utiliser Arduino pour contrôler une voiture robotisée de marque Osoyoo équipée d’omniwheels Mecanum.</p>
+      
+      <h2 id="composantsetdispositifs">Composants et dispositifs</h2>
+      
+      <ul>
+        <li>OSOYOO Mecanum Roues Chassise de voiture robotique x 1 (2xleft-wheels/2xright-wheels and Motor x 4)</li>
+        <li>Carte OSOYOO Mega2560, entièrement compatible avec Arduino</li>
+        <li>OSOYOO V1.3 Wi-Fi Shield x 1</li>
+        <li>OSOYOO Modèle Y moteur moteur x 1</li>
+        <li>OSOYOO Tensionmètre x1</li>
+        <li>OSOYOO Boîte de batterie x 1</li>
+        <li>OSOYOO 3pin femelle à femelle jumper fil x1</li>
+        <li>OSOYOO 6pin mâle à femelle jumper fil x2</li>
+        <li>OSOYOO 2 broches XH.25 femelle à femelle x1</li>
+        <li>18650 batteries (3.7V) x 2</li>
+      </ul>
+      
+      <h3>Spécifications:</h3>
+
+      <div align="center">
+        <img src="../../../medias/images/OSOYOO/M2/mecanum_wheel_ dimensions-min.png" alt="" width="1000">
+      </div>
+      
+      <h2 id="installationmaterielle">Installation matérielle</h2>
+      
+      <ul>
+        <li><b>ÉTAPE1:</b> Installez le support métallique sur un châssis métallique avec des vis 16pcs M3.5*12, des bagues en caoutchouc M3.5 et des écrous M3.5 comme images suivantes.</li>
+      
+        <div align="center">
+          <img src="../../../medias/images/OSOYOO/M2/m2-1.png" alt="" width="1000">
+        </div>
+        
+        <li><b>ÉTAPE2:</b> Veuillez insérer les fils du moteur dans le moteur comme illustré dans le diagramme et sécuriser tout fil temporairement inutilisé avec des attaches de câble.</li>
+        
+        <div align="center">
+          <img src="../../../medias/images/OSOYOO/M2/m2-2.png" alt="" width="1000">
+        </div>
+
+        <p>Installation de vis 8pcs M3*6 selon la boîte rouge suivante.</p>
+
+        <div align="center">
+          <img src="../../../medias/images/OSOYOO/M2/m2-3.png" alt="" width="1000">
+        </div>
+        
+        <li><b>ÉTAPE3:</b> Installez les vis de vérin sur l'accouplement Al-alliage, s'il vous plaît serrer les vis de vérin pour fixer l'accouplement Al-alliage sur le moteur comme images suivantes.<br>L'arbre du moteur a une zone plate sur elle. Assurez-vous que la vis de prise était positionnée sur ce plat, et que les deux vis sur l'arbre étaient serrées comme des images suivantes.</li>
+        
+        <div align="center">
+          <img src="../../../medias/images/OSOYOO/M2/m2-4.png" alt="" width="1000">
+          <img src="../../../medias/images/OSOYOO/M2/m2-5.png" alt="" width="1000">
+        </div>      
+        
+        <li><b>ÉTAPE4:</b> Installez les 4 roues Mecanum sur un couplage en alliage avec 4pcs M2.5 * 10 comme images suivantes.</li>
+        
+        <div align="center">
+          <img src="../../../medias/images/OSOYOO/M2/m2-6.png" alt="" width="1000">
+        </div>
+        
+        <p>Il existe deux types de roues Mecanum, la roue de Mecanum gauche et droite; la différence entre elles est l'orientation des rouleaux. Pour une roue de mécanisme, comme indiqué ci-dessous, les rouleaux sont orientés de bas à droite vers le haut à gauche. Les rouleaux pour roues B sont installés de la manière opposée.</p>
+        <p>Une configuration correcte nécessite que chacune des quatre roues soit réglée comme indiqué ci-dessous, où l’axe de rotation du rouleau supérieur de chaque roue pointe vers le centre de la plate-forme. Veuillez noter que toutes les analyses dynamiques et les codes pré-écrits sont basés sur cette configuration.</p>
+        
+        <div align="center">
+          <img src="../../../medias/images/OSOYOO/M2/m2-7.png" alt="" width="1000">
+          <img src="../../../medias/images/OSOYOO/M2/m2-7-1.png" alt="" width="1000">
+          <img src="../../../medias/images/OSOYOO/M2/m2-7-2.png" alt="" width="1000">
+        </div>    
+        
+        <li><b>ÉTAPE5:</b> Installez 2pcs M3x40 piliers en cuivre avec 2pcs M3 vis et 2pcs M3.5 anneaux en caoutchouc sur le capteur de suivi comme les images suivantes.</li>
+        
+        <div align="center">
+          <img src="../../../medias/images/OSOYOO/M2/m2-7-3.png" alt="" width="1000">
+        </div>
+        
+        <li><b>ÉTAPE6:</b> Nous allons ajouter un module de capteur de suivi à 5 points au châssis de voiture avec des écrous M3 comme les images suivantes.</li>
+
+        <div align="center">
+          <img src="../../../medias/images/OSOYOO/M2/m2-8.png" alt="" width="1000">
+        </div>
+        
+        <li><b>ÉTAPE7:</b> Installez 12pcs M3 piliers en plastique et écrous sur le tableau acrylique comme images suivantes.</li>
+        
+        <div align="center">
+          <img src="../../../medias/images/OSOYOO/M2/m2-8-1.png" alt="" width="1000">
+        </div>
+        
+        <li><b>ÉTAPE8:</b> Installez 1pcs OSOYOO Mega2560 carte, 1pcs modèle Y carte de conducteur de moteur et 1pcs mètre de tension sur châssis acrylique avec les vis en plastique 8pcs M3 comme images suivantes.</li>
+        
+        <div align="center">
+          <img src="../../../medias/images/OSOYOO/M2/m2-8-2.png" alt="" width="1000">
+        </div>
+        
+        <li><b>ÉTAPE9:</b> Installez la boîte de batterie avec des vis et des écrous 4pcs M3x10 comme les images suivantes.</li>
+        
+        <div align="center">
+          <img src="../../../medias/images/OSOYOO/M2/m2-8-3.png" alt="" width="1000">
+        </div>       
+        
+        <li><b>ÉTAPE10:</b> Installez SG90 servo sur le châssis en acrylique avec 2pcs M2.2 * 8 vis autotaraudeuses comme les images suivantes.</li>
+        
+        <div align="center">
+          <img src="../../../medias/images/OSOYOO/M2/m2-8-4.png" alt="" width="1000">
+        </div>        
+        
+        <li><b>ÉTAPE11:</b> Retirez le capuchon de saut rouge du bouclier Wi-Fi et insérez le bouclier Wi-Fi OSOYOO dans la carte Arduino Mega2560 comme les images suivantes.</li>
+      
+        <div align="center">
+          <img src="../../../medias/images/OSOYOO/M2/m2-8-5.png" alt="" width="1000">
+          <img src="../../../medias/images/OSOYOO/M2/m2-8-6.png" alt="" width="1000">
+        </div>      
+        
+        <li><b>ÉTAPE12:</b> Installez le châssis acrylique sur châssis en métal.Veuillez noter l'avant et l'arrière du châssis acrylique et du châssis métallique.</li>
+
+        <div align="center">
+          <img src="../../../medias/images/OSOYOO/M2/m2-8-7.png" alt="" width="1000">
+        </div>           
+        
+        <h2 id="connexiondescircuits">Connexion des circuits</h2>
+        
+        <p>Avant de connecter des fils, assurez-vous d'avoir inséré OSOYOO Wi-Fi Shield sur la carte MEGA2560 tout prêt.</p>
+
+        <li><b>ÉTAPE13:</b> Connectez 4 moteurs pour modéliser la carte de conducteur Y selon les images suivantes.</li>
+        
+        <div align="center">
+          <img src="../../../medias/images/OSOYOO/M2/m2-8-8.png" alt="" width="1000">
+        </div>
+        
+        <li><b>ÉTAPE14:</b><br>La carte modèle Y M_A IN1, IN2, IN3, IN4 se connecte à D5, D6, D7, D8.<br>La carte modèle Y M_B IN1, IN2, IN3, IN4 se connecte à D22, D24, D26, D28.<br>M_A ENA, broche ENB se connectent à D11,D12.<br>M_B ENA, en BANDE de broche de connexion à D9, D10.</li>
+        
+        <div align="center">
+          <img src="../../../medias/images/OSOYOO/M2/m2-8-9.png" alt="" width="1000">
+          <img src="../../../medias/images/OSOYOO/M2/m2-9-1.png" alt="" width="1000">
+          <img src="../../../medias/images/OSOYOO/M2/m2-9-2.png" alt="" width="1000">
+        </div>
+
+        <i><b>Attention:</b> Lorsque vous insérez/retirez la fiche de câble parallèle à 6 broches dans la prise mâle modèle Y à 6 broches, veuillez maintenir le support de broche en plastique blanc pour faire fonctionner. Ne faites jamais glisser les fils pour tirer la prise de la prise, sinon cela endommagera les fils.</i>
+        
+        <li><b>ÉTAPE15:</b><br>Connectez le compteur de tension au modèle de carte de conducteur de moteur Y avec 3pin femelle à câble femelle comme suite à l'image suivante.<br>Connectez la carte de conducteur de moteur modèle Y au bouclier Wi-Fi avec câble femelle 2pin XH2.54.<br>Connectez la boîte de batterie 18650 au modèle de carte de conducteur de moteur Y comme suite à l'image.</li>
+        
+        <div align="center">
+          <img src="../../../medias/images/OSOYOO/M2/m2-9-3.png" alt="" width="1000">
+          <img src="../../../medias/images/OSOYOO/M2/m2-9-1.png" alt="" width="1000">
+        </div>       
+        
+        <h2 id="installationlogicielle">Installation logicielle</h2>
+        
+        <p>Télécharger le fichier selon votre type de moteur:</p>
+
+        <ul>
+          <li>Fichier: <a href="../../../medias/codes/OSOYOO/M1/m2-lesson1.zip" download>[Direct]</a></li>
+        </ul>
+        
+        <h2 id="commentjouer">Comment jouer</h2>
+        
+        <p>Déconnectez Arduino du PC, mettez la batterie dans la boîte de batterie. Lorsque vous mettez la voiture au sol, allumez l'interrupteur sur le bouclier Wi-Fi OSOYOO Uart et l'interrupteur sur la boîte de batterie.</p>
+
+        <p>Après avoir fait tourner le code de la leçon 1, la voiture se déplacera</p>
+        <blockquote>
+        Forward→Backward→Fait tourner→Tour droit→
+        Retour en parallèle → Maj parallèle gauche→
+        Diagonale droite→Down Diagonal gauche→
+        Diagonale Gauche → Diagonale en Bas à Droite
+        </blockquote>
+
+        <h3>Dépannage</h3>
+
+        <ul>
+          <li>Dépannage 1</li>
+
+          <p>Parfois, le moteur peut tourner très lentement ou ne pas bouger du tout, et il peut être accompagné d'un bruit sévère et râpeur. Ce dysfonctionnement pourrait être dû à un écart insuffisant entre le couvercle supérieur magnétique du moteur et la carte de circuit imprimé, ce qui amène la carte à circuit imprimé à coincer le couvercle magnétique. La solution est d'utiliser un tournevis pour régler l'écart entre le couvercle magnétique et le PCB, permettant au moteur de tourner librement sans résistance du couvercle magnétique. Veuillez vous référer à la vidéo ci-dessous:</p>
+        
+          <div align="center">
+            <video width="1000" controls>
+              <source src="../../../medias/videos/OSOYOO/M2/slowdcmotor_slowdcmotor.mp4" type="video/mp4">
+              Your browser does not support HTML video.
+            </video>
+          </div>
+          
+          <li>Dépannage 2</li>
+          
+          <p>Si, après avoir exécuté le code de la leçon 1, vous remarquez qu'une roue latérale ne tourne pas, ou qu'une roue latérale ne peut avancer que mais pas vers l'arrière, ou seulement vers l'arrière, mais pas vers l'avant, le problème est probablement un fil lâche ou cassé dans le câble à 6 broches se connectant à la carte Model Y.</p>
+          <p>Voici la solution:</p>
+          <ul>
+            <li><b>ÉTAPE1:</b> Déconnectez le câble à 6 broches qui relie la carte Modèle Y et la carte Arduino.</li>
+            <li><b>ÉTAPE2:</b> Localisez six (6) fils de sautoir femelle-homme de rechange unique de votre kit (n'importe quelle couleur est très bien).</li>
+            <li><b>ÉTAPE3:</b> Utilisez ces six fils de saut simple pour reconnecter manuellement les broches Model Y (ENA, IN1, IN2, IN3, IN4, ENB) aux broches correspondantes sur l'Arduino selon la carte de fil Y du modèle précédent</li>
+            <li><b>ÉTAPE4:</b> Retestez le code de la leçon 1 pour voir si le problème est résolu. Si le problème existe toujours, vous pouvez envoyer vos détails de problème à support@osyoo.info et notre équipe de support technique vous aidera.</li>
+          </ul>
+      </ul>
+    </main>
+  </body>
+</html>
+      
