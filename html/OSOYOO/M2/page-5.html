@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <!-- Encodage des caractères (indispensable pour les accents) -->
+    <meta charset="UTF-8">
+
+    <!-- Adaptation aux écrans mobiles (Responsive Design) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Titre affiché dans l'onglet du navigateur et sur Google -->
+    <title>EMT</title>
+
+    <!-- Description affichée dans les résultats de recherche -->
+    <meta name="description" content="Courte description de votre page en 150 caractères maximum.">
+
+    <!-- Icône de l'onglet (Favicon) -->
+    <link rel="icon" type="image/png" href="../../../medias/images/favicon.ico">
+
+    <!-- Lien vers votre feuille de style CSS -->
+    <link rel="stylesheet" href="../../../css/styles.css">
+
+    <!-- Script JavaScript (chargé sans bloquer l'affichage de la page) -->
+    <script src="../../../js/scripts.js" defer></script>
+  </head>
+
+  <body id="top">
+
+    <header>
+      <div class="header">
+        <a href="https://technistub.org/" target="_blank" ><img class="logo" src="../../../medias/images/technistub.png"></a>
+        <a href="https://osoyoo.store/fr-eu" target="_blank" ><img class="logo" src="../../../medias/images/readme/osoyoo.png"></a>
+        <a href="#" target="_blank" ><img class="logo" src="../../../medias/images/lm.png"></a>
+      </div>
+      <div class="title">
+        <h1>Leçon 4-Bluetooth imitation conduite</h1>
+        <ol>
+          <li><a href="#objectif">Objectif</a></li>
+          <li><a href="#composantsetdispositifs">Composants et dispositifs</a></li>
+          <li><a href="#installationmaterielle">Installation matérielle</a></li>
+          <li><a href="#connexiondescircuits">Connexion des circuits</a></li>
+          <li><a href="#installationlogicielle">Installation logicielle</a></li>
+          <li><a href="#commentjouer">Comment jouer</a></li>
+        </ol>
+        <div class="information">
+          <div class="navigation" id="navigation"></div>
+          <div class="sommaire">SOMMAIRE</div>
+          <div class="fix"><a href="#" id="prevBtn">PRECEDENT</a> - <a href="#top">TOP</a> - <a href="#" id="accueil">ACCUEIL</a> - <a href="#bottom">BOTTOM</a> - <a href="#" id="nextBtn">SUIVANT</a></div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+    
+      <div align="center">
+        <video width="1000" controls>
+          <source src="../../../medias/videos/OSOYOO/M2/M2.0 Mecanum Wheel Metal Car Robotic Lesson4.mp4" type="video/mp4">
+          Your browser does not support HTML video.
+        </video>
+      </div>
+
+      <h2 id="objectif">Objectif</h2>
+      
+      <p>Dans cette leçon, nous allons utiliser Mobile pour contrôler notre voiture robotisée et faire une imitation de conduite. Puisque c’est une simulation de conduite, nous utiliserons un volant virtuel et un équipement dans notre APP pour imiter leurs homologues dans la voiture réelle.</p>
+      
+      <h2 id="composantsetdispositifs">Composants et dispositifs</h2>
+
+      <ul>
+        <li>OSOYOO Mecanum Roues Chassise de voiture robotique x 1 (2xleft-wheels/2xright-wheels and Motor x 4)</li>
+        <li>Carte OSOYOO Mega2560, entièrement compatible avec Arduino x 1</li>
+        <li>OSOYOO Wi-Fi bouclier x 1</li>
+        <li>OSOYOO Modèle Y moteur moteur x 1</li>
+        <li>Module Bluetooth OSOYOO HC02</li>
+        <li>OSOYOO MG90 servo moteur x 1</li>
+        <li>Module de capteur à ultrasons OSOYOO x1</li>
+        <li>Porte-support à ultrasons OSOYOO</li>
+        <li>OSOYOO Boîte de batterie x 1</li>
+        <li>OSOYOO 3pin femelle à femelle jumper fil x1</li>
+        <li>OSOYOO 6pin mâle à femelle jumper fil x2</li>
+        <li>OSOYOO 2 broches XH.25 femelle à femelle x1</li>
+        <li>OSOYOO 10 broches jumper fil mâle à femelle x1</li>
+        <li>18650 Batteries(3.7V) x 2</li>
+      </ul>
+      
+      <h2 id="installationmaterielle">Installation matérielle</h2>
+      
+      <p>Vous devez compléter la leçon 1 (assemblage de la voiture) avant de continuer cette leçon.Pas besoin de changer quoi que ce soit, il suffit de garder la connexion de fil matériel telle qu'elle est.</p>
+      
+      <h2 id="connexiondescircuits">Connexion des circuits</h2>
+      
+      <li><b>ÉTAPE1:</b> Connectez B_TX et B_RX à D19 et D18.</li>
+
+      <i>(<b>Note:</b> Vous devez diviser 2 pcs de fils de saut mâle à femelle à partir de notre paquet de fil de sautoir de 10 pc. Toute couleur du paquet sera ok. Le reste de 8 fils PCs sont comme des pièces de rechange pour les fils cassés ou endommagés potentiels.) </i>
+
+      <div align="center">
+        <img src="../../../medias/images/OSOYOO/M2/m2-40.png" alt="" width="1000">
+      </div>
+      
+      <li><b>ÉTAPE2:</b> Le module Bluetooth doit être inséré dans l'emplacement Bluetooth 6 broches dans la carte Wi-Fi OSOYOO</li>
+      
+      <div align="center">
+        <img src="../../../medias/images/OSOYOO/M2/m2-41.png" alt="" width="1000">
+      </div>
+      
+      <h2 id="installationlogicielle">Installation logicielle</h2>
+      
+      <p>Télécharger le fichier selon votre type de moteur:</p>
+
+      <ul>
+        <li>Fichier: <a href="../../../medias/codes/OSOYOO/M2/m2-lesson3.zip" download>[Direct]</a></li>
+      </ul>
+        
+      <br>
+
+      <b>APP mobile:</b>
+      
+      <p>Rendez-vous sur votre Google Play ou Apple APP store et recherchez le nom de l’APP « OSOYOO imitation drive », Téléchargez l’APP comme suit et installez-le dans votre smartphone.</p>
+
+      <p>Si votre téléphone Android ne peut pas utiliser Google Play pour trouver l'APP, veuillez télécharger l'APP à partir du lien suivant: <a href="../../../medias/codes/OSOYOO/M2/v1car.apk">[Lien direct]</a></p>
+
+      <div align="center">
+        <img src="../../../medias/images/OSOYOO/M2/m2-42.png" alt="" width="1000">
+      </div>
+      
+      <p>Connectez HC-02 Bluetooth dans un téléphone Android. Il y a un bouton dans Android APP: Lorsque vous cliquez sur ce bouton, vous verrez une liste d'appareils Bluetooth qui a été associée à votre APP.</p>
+      <p>Sélectionnez l'appareil HC-02 pour connecter la voiture. Une fois que HC-02 est connecté, l'état Bluetooth passe de Déconnecté à Connecté. Vous ne pouvez contrôler votre voiture que lorsque Bluetooth est connecté.</p>
+      <p>Connectez HC-02 Bluetooth dans iPhone/iPad, cliquez simplement sur le bouton Connexion, un appareil HC-02 apparaîtra dans une liste pop-up. Cliquez sur cet appareil HC-02 pour connecter le module Bluetooth à votre iPhone. Ensuite, le bouton Connect changera de nom pour Déconnecter.</p>
+
+      <b>Interface d'affichage</b>
+      
+      <div align="center">
+        <img src="../../../medias/images/OSOYOO/M2/m2-43.png" alt="" width="1000">
+      </div>
+      
+      <h2 id="commentjouer">Comment jouer</h2>
+       
+      <p>Alimentez le robot et ouvrez l'application.</p>
+
+      <ol>
+      
+        <li>Connecter l'APP au module Bluetooth HC-02</li>
+        <ul>
+          <li><b>Connectez-vous avec un appareil Android:</b><br>Si vous utilisez un appareil Android et que vous n'avez pas associé le module Bluetooth à votre téléphone portable, veuillez d'abord associer le module Bluetooth avant d'ouvrir l'APP. Dans votre téléphone portable Setting→Bluetooth, trouvez un appareil Bluetooth appelé HC02, associez-le avec le mot de passe 1234. Une fois le périphérique Bluetooth HC02 appairé, ouvrez l'APP. Cliquez sur BT Bouton de recherche pour connecter l'APP à l'appareil HC02.</li>
+          <li><b>Connectez-vous avec un appareil iOS:</b><br>Si vous utilisez un appareil iOS, ouvrez simplement l'APP, cliquez sur le bouton Connecter, vous verrez une liste Bluetooth, sélectionnez l'appareil HC02.</li>
+        </ul>
+
+        <li>Cliquez sur le commutateur de moteur pour démarrer / arrêter la voiture</li>
+
+        <li>Cliquez sur Vitesse +/- bouton pour accélérer ou réduire la vitesse</li>
+
+        <li>Faites pivoter le téléphone portable pour changer de direction (la roue de direction tournera pendant que vous tournez le téléphone).</li>
+
+        <li>cliquez sur le bouton d'engrenage pour changer de vitesse en direction avant ou arrière.</li>
+
+        <li>appuyez sur F1 à passer à gauche, F5 pour se déplacer vers la droite, F3 à la diagonale gauche, F4 à la diagonale droite.</li>
+      </ol>
+    </ul>
+    
+    <h3>Note</h3>
+    
+    <b>Réglage de la vitesse du moteur pour de meilleures performances</b>
+
+    <p>Pour obtenir un meilleur résultat de performance de fonctionnement, la puissance du moteur (vitesse) de la valeur doit être ajustée correctement selon le niveau de la batterie. Si la puissance du moteur (vitesse) est trop élevée, votre voiture peut fonctionner trop vite et facile à hors de contrôle. Si la puissance du moteur (vitesse) est trop faible, la voiture pourrait même ne pas bouger.</p>
+
+    <p>Pour ajuster la valeur de puissance du moteur, vous devez changer la ligne de 3 constantes 24,25,26,27,28 dans le fichier d'esquisse m2-lesson4:</p>
+    <blockquote>
+    #définir MAX_SPEED 150
+    #définir MIN_SPEED 70
+    #définir TURN_SPEED 120
+    #définir SLOW_TURN_SPEED 80
+    #définir BACK_SPEED 90
+    </blockquote>
+
+    <p>MIN_SPEED est la puissance minimale nécessaire pour démarrer la voiture. Si lorsque la bascule du moteur APP est passée à RED, mais que votre voiture ne bouge pas, vous devez augmenter cette valeur, si la voiture fonctionne trop vite au moment du démarrage du moteur, vous devez réduire cette valeur.</p>
+
+    <p>TURN_SPEED, la valeur SLOW_TURN_SPEED détermine la vitesse de rotation de votre voiture. Si votre voiture tourne trop vite, vous devez réduire ces deux valeurs, si vous tournez trop lentement ou ne tournez pas, augmentez ces deux valeurs. Faites toujours SLOW_TURN_SPEED environ 20 à 40 moins que la valeur TURN_SPEED.</p>
+
+    <p>La valeur BACK_SPEED détermine la vitesse de fonctionnement arrière inverse.</p>
+
+    <p>Après que les batteries soient faibles, vous devrez peut-être augmenter la valeur de ces 3 constantes. Vous pouvez progressivement ajouter ou réduire 10 à chaque fois sur ces valeurs et comparer les valeurs qui ont les meilleures performances de suivi.</p>
+
+    <b>Q&R</b>
+
+    <p>Q: J'ai plusieurs utilisateurs utilisant des modules HC-02 dans la salle de classe, comment permettre à l'utilisateur de changer le nom de bluetooth HC-02 pour chaque utilisateur afin que leur module ne soit pas en conflit les uns avec les autres?</p>
+    <p>R: Veuillez lire le tutoriel suivant pour changer le nom du module HC-02: <a href="https://osyoo.com/2018/07/13/hc-02-bluetooth-4-0-ble-slave-module-to-uart-transceiver-arduino-compatible-with-android-ios/#chgname">[Lien direct]</p>
+
+    </main>
+  </body>
+</html>

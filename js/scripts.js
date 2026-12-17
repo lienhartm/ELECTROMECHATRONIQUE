@@ -6,8 +6,6 @@ const type = window.location.pathname.split("/")[3];
 const modal = document.getElementById("modal");
 const closeBtn = document.getElementById("closeBtn");
 
-console.log(type);
-
 // -------------------------
 // modal information
 // -------------------------
@@ -15,7 +13,6 @@ function openModal(x) {
     if (!x) {
         modal.classList.add("show");
         sessionStorage.setItem("introduction", "true");
-        //console.table(sessionStorage);
     }
 }
 
@@ -46,28 +43,10 @@ if (closeBtn) {
 // -------------------------
 document.querySelectorAll("a").forEach(bouton => {
     bouton.addEventListener("click", () => {
-      const modele = bouton.dataset.type;
-      // Sauvegarde dans localStorage pour les autres pages
-      sessionStorage.setItem("type", modele);
     });
 });
 
-if (nomFichier === "" || nomFichier === "index.html") {
-  sessionStorage.setItem("page", "index");
-  sessionStorage.removeItem("type");
-  sessionStorage.removeItem("n");
-} else {
-  const pageSansExt = nomFichier.replace(".html", "");
-  sessionStorage.setItem("page", pageSansExt);
-
-  let numero = nomFichier.replace(/\D/g, "");
-  if (pageSansExt === "intro") {
-    numero = 0;
-  }
-  sessionStorage.setItem("n", numero);
-}
-
-console.table(sessionStorage);
+//console.table(sessionStorage);
 
 // -------------------------
 // website navigation display
@@ -76,41 +55,17 @@ function navigationWebSite() {
   const navDiv = document.getElementById("navigation");
   if (!navDiv) return;
 
-  const intro = sessionStorage.getItem("introduction");
-  const type = sessionStorage.getItem("type");
-  const page = sessionStorage.getItem("page");
-
   let chemin = "";
+  const listUrl = window.location.pathname.split("/");
 
-  // 1. Lien Accueil
-  if (intro === "true") {
-    if (page === "index") {
-      chemin += "> Accueil";
-    } else {
-      chemin += '> <a href="../../">Accueil</a>';
-    }
-  }
+  if (listUrl.length <= 3) chemin += "Accueil";
 
-  // 2. Modèle (M1 / M2) - parenthèse corrigée et vérification complète de null
-  if (type && type !== "null" && page !== "index") {
-    chemin += (chemin ? " > " : "") + `<a href="intro.html">${type}</a>`;
-  }
-
-  // 3. Page actuelle (hors accueil)
-  if (page && page !== "null" && page !== "index") {
-    if (page === "intro") {
-      chemin += (chemin ? " > " : "") + "Introduction";
-    } else {
-      chemin += (chemin ? " > " : "") + page;
-    }
-  }
+  if (listUrl[3]) chemin += ` > ${listUrl[3]}`;
+  if (listUrl[4]) chemin += ` > ${listUrl[4]}`;
 
   navDiv.innerHTML = chemin;
 }
 
-navigationWebSite();
-
-// Appel automatique de la fonction au chargement
 navigationWebSite();
 
 // -------------------------
@@ -121,43 +76,46 @@ function mettreAJourPagination() {
   const nextBtn = document.getElementById("nextBtn");
   const accueil = document.getElementById("accueil");
   if (!prevBtn || !nextBtn || !accueil) return;
-  
-accueil.addEventListener("click", () => {
-  //location.assign("https://github.com/lienhartm/ELECTROMECHATRONIQUE");
-  location.assign("http://localhost/OSOYOO/");
-});
 
-  // 1. Liste exacte des pages dans l'ordre chronologique
-  const pages = [
-    "index.html",
-    "intro.html",
-    "lesson-1.html",
-    "lesson-2.html",
-    "lesson-3A.html",
-    "lesson-3B.html",
-    "lesson-4.html",
-    "lesson-5.html"
-  ];
+  // Nombre total de pages par kit (ex: 8 pages = page-0.html à page-7.html)
+  const pages = {
+    "OSOYOO": { "M1": 8, "M2": 9 }
+  };
 
-  // 2. Récupérer le nom du fichier actuel dans l'URL
-  const fichierActuel = window.location.pathname.split("/").pop();
-  const index = pages.indexOf(fichierActuel);
+  // Retour à l'accueil (fonctionne sur localhost ET sur GitHub Pages)
+  accueil.addEventListener("click", (e) => {
+    e.preventDefault();
+    location.assign("/ELECTROMECHATRONIQUE/");
+  });
 
-  // Si la page actuelle n'est pas dans la liste (ex: index.html), on arrête
-  if (index === -1) return;
+  // Découpage de l'URL : ex. ["", "ELECTROMECHATRONIQUE", "html", "OSOYOO", "M1", "page-0.html"]
+  const listUrl = window.location.pathname.split("/").filter(Boolean);
+  const fichierActuel = listUrl.pop() || ""; // "page-0.html"
+  const modele = listUrl.pop();              // "M1" ou "M2"
+  const marque = listUrl.pop();              // "OSOYOO"
 
-  // 3. Lien PRECEDENT
-  if (index === 0) {
+  // Récupérer le nombre de pages pour cette marque et ce modèle
+  const totalPages = pages[marque]?.[modele];
+  if (!totalPages) return;
+
+  // Extraire le numéro de la page actuelle (ex: "page-2.html" -> 2)
+  const match = fichierActuel.match(/page-(\d+)\.html$/);
+  if (!match) return; // Arrête si on n'est pas sur un fichier page-X.html
+
+  const index = parseInt(match[1], 10);
+
+  // Lien PRECEDENT (sans modifier la variable index)
+  if (index <= 0) {
     prevBtn.style.visibility = "hidden";
   } else {
-    prevBtn.href = pages[index - 1];
+    prevBtn.href = `page-${index - 1}.html`;
   }
 
-  // 4. Lien SUIVANT
-  if (index === pages.length - 1) {
+  // Lien SUIVANT
+  if (index >= totalPages - 1) {
     nextBtn.style.visibility = "hidden";
   } else {
-    nextBtn.href = pages[index + 1];
+    nextBtn.href = `page-${index + 1}.html`;
   }
 }
 

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <!-- Encodage des caractères (indispensable pour les accents) -->
+    <meta charset="UTF-8">
+
+    <!-- Adaptation aux écrans mobiles (Responsive Design) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Titre affiché dans l'onglet du navigateur et sur Google -->
+    <title>EMT</title>
+
+    <!-- Description affichée dans les résultats de recherche -->
+    <meta name="description" content="Courte description de votre page en 150 caractères maximum.">
+
+    <!-- Icône de l'onglet (Favicon) -->
+    <link rel="icon" type="image/png" href="../../../medias/images/favicon.ico">
+
+    <!-- Lien vers votre feuille de style CSS -->
+    <link rel="stylesheet" href="../../../css/styles.css">
+
+    <!-- Script JavaScript (chargé sans bloquer l'affichage de la page) -->
+    <script src="../../../js/scripts.js" defer></script>
+  </head>
+
+  <body id="top">
+
+    <header>
+      <div class="header">
+        <a href="https://technistub.org/" target="_blank" ><img class="logo" src="../../../medias/images/technistub.png"></a>
+        <a href="https://osoyoo.store/fr-eu" target="_blank" ><img class="logo" src="../../../medias/images/readme/osoyoo.png"></a>
+        <a href="#" target="_blank" ><img class="logo" src="../../../medias/images/lm.png"></a>
+      </div>
+      <div class="title">
+        <h1>Leçon3: voiture robot de suivi de 5 points</h1>
+        <ol>
+          <li><a href="#objectif">Objectif</a></li>
+          <li><a href="#composantsetdispositifs">Composants et dispositifs</a></li>
+          <li><a href="#installationmaterielle">Installation matérielle</a></li>
+          <li><a href="#connexiondescircuits">Connexion des circuits</a></li>
+          <li><a href="#installationlogicielle">Installation logicielle</a></li>
+          <li><a href="#commentjouer">Comment jouer</a></li>
+        </ol>
+        <div class="information">
+          <div class="navigation" id="navigation"></div>
+          <div class="sommaire">SOMMAIRE</div>
+          <div class="fix"><a href="#" id="prevBtn" data-type="M1">PRECEDENT</a> - <a href="#top">TOP</a> - <a href="#" data-type="M1" id="accueil">ACCUEIL</a> - <a href="#bottom">BOTTOM</a> - <a href="#" id="nextBtn" data-type="M1">SUIVANT</a></div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+    
+      <div align="center" id="top">
+        <video width="1000" controls>
+          <source src="../../../medias/videos/OSOYOO/M2/M2.0 Mecanum Wheel Metal Car Robotic Lesson3.mp4" type="video/mp4">
+          Your browser does not support HTML video.
+        </video>
+      </div>
+
+      <h2 id="objectif">Objectif</h2>
+      
+      <p>Dans cette leçon3, nous allons ajouter un module de capteur de suivi 5 points à la voiture robotique construite dans la leçon 1. Le logiciel de cette leçon lira les données du module de capteur de suivi à 5 points et guidera automatiquement la voiture intelligente pour se déplacer le long de la ligne de piste noire dans le sol blanc. </p>
+
+      <h2 id="composantsetdispositifs">Composants et dispositifs</h2>
+      
+      <ul>
+        <li>OSOYOO Mecanum roues châssis de voiture robotisé x 1 (2x roues gauches/2x roues droites et Moteur x 4)</li>
+        <li>Carte OSOYOO Mega2560, entièrement compatible avec Arduino x 1</li>
+        <li>OSOYOO Wi-Fi bouclier x 1</li>
+        <li>OSOYOO Modèle Y moteur moteur x 1</li>
+        <li>Module de capteur de suivi OSOYOO 5 points</li>
+        <li>OSOYOO 3pin femelle à femelle jumper fil x1</li>
+        <li>OSOYOO 6pin mâle à femelle jumper fil x2</li>
+        <li>OSOYOO 7pin femelle à femelle fil de pull x1</li>
+        <li>OSOYOO 2 broches XH.25 femelle à femelle x1</li>
+        <li>OSOYOO Boîte de batterie x 1</li>
+        <li>18650 Batteries(3.7V) x 2 </li>
+      </ul>
+      
+      <h2 id="installationmaterielle">Installation matérielle</h2>
+      
+      <p>Vous devez remplir la leçon 1 (assemblage de la voiture), avant de poursuivre cette leçon.</p>
+      
+      <ul>
+        <li><b>ÉTAPE1:</b> Nous avons installé 2pcs M3x40 piliers de cuivre avec 2pcs M3 vis et 2pcs M3.5 anneaux en caoutchouc sur capteur de suivi dans la leçon1 comme images suivantes.</li>
+        
+        <div align="center">
+          <img src="../../../medias/images/OSOYOO/M2/m2-30.png" alt="" width="1000">
+        </div>
+        
+        <li><b>ÉTAPE2:</b> Nous avons ajouté un module de capteur de suivi à 5 points au châssis de voiture avec des écrous M3 dans la leçon1 comme images suivantes.</li>
+        
+        <div align="center">
+          <img src="../../../medias/images/OSOYOO/M2/m2-31.png" alt="" width="1000">
+        </div>
+        
+        <h2 id="connexiondescircuits">Connexion des circuits</h2>
+        
+        <p>Démarrez l'installation à partir de l'état précédent de la leçon 1. Si vous avez installé la leçon 1, pas besoin de changer quoi que ce soit, gardez simplement la connexion de fil matériel telle qu'elle est.</p>
+
+        <li><b>ÉTAPE3:</b> Connectez la carte de capteur de suivi à 5 points au Wi-Fi Shield selon l'image suivante.</li>
+
+        <p>Connectez la broche GND du module de capteur de suivi à GND de bouclier Wi-Fi;</p>
+        <p>Connectez la broche VCC du module de capteur de suivi à 5V de bouclier Wi-Fi;</p>
+        <p>Connectez les broches IR1,IR2,IR3,IR4,IR5 à A4, A3, A2,A1,A0 avec 7 broches femelle à câble femelle comme le montre la photo suivante (Rappelez-vous: NE retirez pas les fils existants installés dans la leçon 1).</p>
+        
+        <div align="center">
+          <img src="../../../medias/images/OSOYOO/M2/m2-32.png" alt="" width="1000">
+        </div>
+
+        <h2 id="installationlogicielle">Installation logicielle</h2>
+      
+        <p>Télécharger le fichier selon votre type de moteur:</p>
+
+        <ul>
+          <li>Fichier: <a href="../../../medias/codes/OSOYOO/M2/m2-lesson3.zip" download>[Direct]</a></li>
+        </ul>
+        
+        <br>
+        
+        <li><b>ÉTAPE5:</b> Ajustez la sensibilité des modules de capteur de suivi. Allumez et maintenez la voiture et ajustez le potentiomètre sur le capteur de suivi avec un tournevis Phillips jusqu'à ce que vous obteniez le meilleur état de sensibilité: le voyant de signal LED s'éteint lorsque le capteur est au-dessus de la terre blanche, et le signal LED s'allume lorsque le capteur est au-dessus de la voie noire.</li>
+        
+        <div align="center">
+          <img src="../../../medias/images/OSOYOO/M2/m2-33.png" alt="" width="1000">
+        </div>
+        
+        <h2 id="commentjouer">Comment jouer</h2>
+                
+        <p>Préparer une piste noire (la largeur de la voie noire doit être comprise entre 20 mm et 30 mm) en sol blanc. Veuillez noter que l’angle de flexion de la piste ne peut pas être trop net, sinon la voiture sortira de la piste.</p>
+        <p>Allumez la voiture et mettez le milieu du module de capteur de suivi tourné au-dessus de la piste noire, puis la voiture se déplacera automatiquement le long de la voie noire.</p>
+        <p><b>Paramètres importants dans le fichier de croquis</b> <i>Réglage de la vitesse du moteur pour de meilleures performances de suivi</i></p>
+        <p>Pour obtenir un meilleur résultat de performance de suivi, la puissance du moteur (vitesse) doit être ajustée correctement par niveau de batterie. Si la puissance du moteur (vitesse) est trop élevée, votre voiture peut fonctionner trop vite et facile à sortir de la piste. Si la puissance du moteur (vitesse) est trop faible, la voiture pourrait même ne pas bouger.</p>
+        <p>Pour ajuster la valeur de puissance du moteur, vous devez changer les 3 constantes: MID_SPEED, HIGH_SPEED, LOW_SPEED dans la ligne 14,15,16 dans le fichier d'esquisse m2-lesson3.ino. Leurs valeurs par défaut sont de 100,120,80 qui sont bonnes lorsque les batteries sont complètement chargées.</p>
+        <p id="bottom">Après que les batteries soient faibles, vous devrez peut-être augmenter la valeur de ces 3 constantes. Vous pouvez progressivement ajouter ou réduire 10 à chaque fois sur ces valeurs et comparer les valeurs qui ont les meilleures performances de suivi.</p>
+
+      </ul>        
+    </main>
+  </body>
+</html>

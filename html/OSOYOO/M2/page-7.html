@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <!-- Encodage des caractères (indispensable pour les accents) -->
+    <meta charset="UTF-8">
+
+    <!-- Adaptation aux écrans mobiles (Responsive Design) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Titre affiché dans l'onglet du navigateur et sur Google -->
+    <title>EMT</title>
+
+    <!-- Description affichée dans les résultats de recherche -->
+    <meta name="description" content="Courte description de votre page en 150 caractères maximum.">
+
+    <!-- Icône de l'onglet (Favicon) -->
+    <link rel="icon" type="image/png" href="../../../medias/images/favicon.ico">
+
+    <!-- Lien vers votre feuille de style CSS -->
+    <link rel="stylesheet" href="../../../css/styles.css">
+
+    <!-- Script JavaScript (chargé sans bloquer l'affichage de la page) -->
+    <script src="../../../js/scripts.js" defer></script>
+  </head>
+
+  <body id="top">
+
+    <header>
+      <div class="header">
+        <a href="https://technistub.org/" target="_blank" ><img class="logo" src="../../../medias/images/technistub.png"></a>
+        <a href="https://osoyoo.store/fr-eu" target="_blank" ><img class="logo" src="../../../medias/images/readme/osoyoo.png"></a>
+        <a href="#" target="_blank" ><img class="logo" src="../../../medias/images/lm.png"></a>
+      </div>
+      <div class="title">
+        <h1>Leçon 6: Objet suivre Robot voiture</h1>
+        <ol>
+          <li><a href="#objectif">Objectif</a></li>
+          <li><a href="#composantsetdispositifs">Composants et dispositifs</a></li>
+          <li><a href="#installationmaterielle">Installation matérielle</a></li>
+          <li><a href="#connexiondescircuits">Connexion des circuits</a></li>
+          <li><a href="#installationlogicielle">Installation logicielle</a></li>
+          <li><a href="#commentjouer">Comment jouer</a></li>
+        </ol>
+        <div class="information">
+          <div class="navigation" id="navigation"></div>
+          <div class="sommaire">SOMMAIRE</div>
+          <div class="fix"><a href="#" id="prevBtn">PRECEDENT</a> - <a href="#top">TOP</a> - <a href="#" id="accueil">ACCUEIL</a> - <a href="#bottom">BOTTOM</a> - <a href="#" id="nextBtn">SUIVANT</a></div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+    
+      <div align="center">
+        <video width="1000" controls>
+          <source src="../../../medias/videos/OSOYOO/M2/M2.0 Mecanum Wheel Metal Car Robotic Lesson5.mp4" type="video/mp4">
+          Your browser does not support HTML video.
+        </video>
+      </div>
+
+      <h2 id="objectif">Objectif</h2>
+      
+      <p>Dans cette leçon, nous allons installer des capteurs de distance IR 2pcs sur une voiture robotisée et programmer la voiture pour suivre les mouvements d'objets. La voiture reçoit le signal des capteurs de distance IR, puis le programme conduira la voiture à prendre des mesures.</p>
+      
+      <h2 id="composantsetdispositifs">Composants et dispositifs</h2>
+
+      <ul>     
+        <li>OSOYOO Mecanum Roues Chassise de voiture robotique x 1 (2xleft-wheels/2xright-wheels and Motor x 4)</li>
+        <li>Carte OSOYOO Mega2560, entièrement compatible avec Arduino x 1</li>
+        <li>OSOYOO Wi-Fi bouclier x 1</li>
+        <li>OSOYOO Modèle Y moteur moteur x 1</li>
+        <li>Capteur d'obstacles OSOYOO IR x 2</li>
+        <li>OSOYOO Boîte de batterie x 1</li>
+        <li>OSOYOO 3pin femelle à femelle jumper fil x1</li>
+        <li>OSOYOO 6pin mâle à femelle jumper fil x2</li>
+        <li>OSOYOO 2 broches XH.25 femelle à femelle x1</li>
+        <li>OSOYOO 10 broches jumper fil mâle à femelle x1</li>
+        <li>18650 Batteries(3.7V) x 2 </li>
+      </ul>
+
+      <h2 id="installationmaterielle">Installation matérielle</h2>
+      
+      <p>Vous devez remplir la leçon 1 (assemblage de la voiture) avant de poursuivre cette leçon.</p>
+
+      <p>Installez les modules de capteurs de distance IR 2pcs comme ci-dessous. (Rappelez-vous: NE PAS supprimer les fils existants installés dans la leçon 1.</p>
+      
+      <div align="center">
+        <img src="../../../medias/images/OSOYOO/M2/m2-60.png" alt="" width="1000">
+      </div>
+
+      <h2 id="connexiondescircuits">Connexion des circuits</h2>
+      
+      <p>Connectez des modules de capteurs de distance IR 2pcs comme diagramme de connexion ci-dessous. (Rappelez-vous: NE PAS supprimer les fils existants installés dans la leçon 1)</p>
+      
+      <div align="center">
+        <img src="../../../medias/images/OSOYOO/M2/m2-61.png" alt="" width="1000">
+      </div>
+      <h2 id="installationlogicielle">Installation logicielle</h2>
+      
+            <p>Télécharger le fichier selon votre type de moteur:</p>
+
+      <ul>
+        <li>Fichier: <a href="../../../medias/codes/OSOYOO/M2/m2-lesson6.zip" download>[Direct]</a></li>
+      </ul>
+      
+      <ul>
+        <li><b>ÉTAPE1:</b> Allumez la voiture, mettez l'objet d'environ 10 cm devant chaque capteur de distance IR et ajustez le potentiomètre sur les capteurs de distance IR pour détecter l'objet ou votre main.</li>
+
+        <br>
+        
+        <i><b>Remarque:</b> Lorsque ces modules IR détectent des objets, l'indicateur de puissance et l'indicateur de signal sont allumés. Lorsqu'aucun objet n'est détecté, seul l'indicateur de puissance est allumé, l'indicateur de signal est désactivé. Si l'indicateur de signal est toujours allumé même s'il n'y a pas d'obstacle devant le capteur, vous devez régler le potentiomètre.</i>
+
+      <h2 id="commentjouer">Comment jouer</h2>
+      
+      <p>Allumez la voiture, placez votre main devant la voiture, puis la voiture se dirigera vers votre main comme si vous la tiriez. Il va de l'avant lorsque les deux modules d'évitement d'obstacles IR détectent votre main; il tourne à droite si seulement le module d'évitement d'obstacles IR droit détecte l'objet; il tourne à gauche si seulement le capteur de distance IR gauche détecte l'objet.</p>
+      <p>Lorsque votre main est de plus de 10 cm devant, elle s'arrêtera.</p>
+          
+    </main>
+  </body>
+</html>

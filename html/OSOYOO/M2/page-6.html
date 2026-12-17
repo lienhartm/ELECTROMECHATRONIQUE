@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <!-- Encodage des caractères (indispensable pour les accents) -->
+    <meta charset="UTF-8">
+
+    <!-- Adaptation aux écrans mobiles (Responsive Design) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Titre affiché dans l'onglet du navigateur et sur Google -->
+    <title>EMT</title>
+
+    <!-- Description affichée dans les résultats de recherche -->
+    <meta name="description" content="Courte description de votre page en 150 caractères maximum.">
+
+    <!-- Icône de l'onglet (Favicon) -->
+    <link rel="icon" type="image/png" href="../../../medias/images/favicon.ico">
+
+    <!-- Lien vers votre feuille de style CSS -->
+    <link rel="stylesheet" href="../../../css/styles.css">
+
+    <!-- Script JavaScript (chargé sans bloquer l'affichage de la page) -->
+    <script src="../../../js/scripts.js" defer></script>
+  </head>
+
+  <body id="top">
+
+    <header>
+      <div class="header">
+        <a href="https://technistub.org/" target="_blank" ><img class="logo" src="../../../medias/images/technistub.png"></a>
+        <a href="https://osoyoo.store/fr-eu" target="_blank" ><img class="logo" src="../../../medias/images/readme/osoyoo.png"></a>
+        <a href="#" target="_blank" ><img class="logo" src="../../../medias/images/lm.png"></a>
+      </div>
+      <div class="title">
+        <h1>Leçon5: Contrôle IoT WIFI par UDP</h1>
+        <ol>
+          <li><a href="#objectif">Objectif</a></li>
+          <li><a href="#composantsetdispositifs">Composants et dispositifs</a></li>
+          <li><a href="#installationmaterielle">Installation matérielle</a></li>
+          <li><a href="#connexiondescircuits">Connexion des circuits</a></li>
+          <li><a href="#installationlogicielle">Installation logicielle</a></li>
+        </ol>
+        <div class="information">
+          <div class="navigation" id="navigation"></div>
+          <div class="sommaire">SOMMAIRE</div>
+          <div class="fix"><a href="#" id="prevBtn">PRECEDENT</a> - <a href="#top">TOP</a> - <a href="#" id="accueil">ACCUEIL</a> - <a href="#bottom">BOTTOM</a> - <a href="#" id="nextBtn">SUIVANT</a></div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+    
+      <div align="center">
+        <video width="1000" controls>
+          <source src="../../../medias/videos/OSOYOO/M2/M2.0 Mecanum Wheel Metal Car Robotic Lesson5.mp4" type="video/mp4">
+          Your browser does not support HTML video.
+        </video>
+      </div>
+
+      <h2 id="objectif">Objectif</h2>
+            
+      <p>Dans ce projet, nous allons connecter la voiture robot Mecanum au Wi-Fi et utiliser une application pour contrôler la voiture via Internet. Il s'agit d'une application typique de l'Internet des objets (IoT).</p>
+
+      <h2 id="composantsetdispositifs">Composants et dispositifs</h2>
+      
+      <ul>
+        <li>OSOYOO Mecanum roues châssis de voiture robotisé x 1 (2x roues gauches/2x roues droites et Moteur x 4)</li>
+        <li>Carte OSOYOO Mega2560, entièrement compatible avec la carte Arduino MEGA2560 x 1</li>
+        <li>OSOYOO Wi-Fi bouclier x 1</li>
+        <li>OSOYOO Modèle Y moteur moteur x 1</li>
+        <li>OSOYOO MG90 servo moteur x 1</li>
+        <li>Module de capteur à ultrasons OSOYOO x1</li>
+        <li>Porte-support à ultrasons OSOYOO</li>
+        <li>Module de capteur de suivi OSOYOO 5 points</li>
+        <li>OSOYOO 3pin femelle à femelle jumper fil x1</li>
+        <li>OSOYOO 6pin mâle à femelle jumper fil x2</li>
+        <li>OSOYOO 7pin femelle à femelle fil de pull x1</li>
+        <li>OSOYOO 2 broches XH.25 femelle à femelle x1</li>
+        <li>OSOYOO Boîte de batterie x 1</li>
+        <li>18650 Batteries(3.7V) x 2</li>
+      </ul>
+
+      <h2 id="installationmaterielle">Installation matérielle</h2>
+      
+      <p>Si vous venez de terminer toute la leçon 1 (assemblage de la voiture) et la leçon 4 (pilote d'imitation Bluetooth), veuillez garder toutes les connexions de leçon comme elle est. Ensuite, branchez Bluetooth depuis Wi-Fi Shield.</p>
+      
+      <h2 id="connexiondescircuits">Connexion des circuits</h2>
+      
+      <ul>
+        <li><b>ÉTAPE1:</b> Supprimer la connexion B_TX à D18 et B_RX à D19.</li>
+
+        <li><b>ÉTAPE2:</b> Connectez E_RX à D18(TX1) et E_TX à D19(RX1).</li>
+
+        <i>(<b>Note:</b> Vous devez diviser 2 pcs de fils de saut mâle à femelle à partir de notre paquet de fil de sautoir de 10 pc. Toute couleur du paquet sera ok. Le reste de 8 fils PCs sont comme des pièces de rechange pour les fils cassés ou endommagés potentiels.) </i>
+        
+        <div align="center">
+          <img src="../../../medias/images/OSOYOO/M2/m2-50.png" alt="" width="1000">
+        </div>
+        
+        <h2 id="installationlogicielle">Installation logicielle</h2>
+        
+        <p>Veuillez télécharger le fichier zip de la bibliothèque à partir de <a href="../../../medias/codes/OSOYOO/M2/WiFiEsp-master.zip">[Lien Direct]</a></p>
+        
+        <li><b>ÉTAPE3:</b>Installation de l'APP</li>
+        
+        <p>search “Osoyoo IoT UDP Robot APP” dans Google Play ou Apple Store (Si vous ne trouvez pas cette APP dans Google Play, vous pouvez télécharger directement l'APP à partir du lien suivant: <a href="../../../medias/codes/OSOYOO/M2/udp-app.apk">[Lien Direct]</a></p>
+        
+        <div align="center">
+          <img src="../../../medias/images/OSOYOO/M2/m2-51.png" alt="" width="1000">
+        </div>
+        
+        <p>VOUS POUVEZ ÉGALEMENT TÉLÉCHARGER L'APPLICATION DIRECTEMENT À PARTIR DE <a href="https://osoyoo.com/driver/arduino-udp/udp-robot.apk">[Lien direct]</a></p>
+        
+        <li><b>ÉTAPE4:</b> Arduino Sketch code Installation:</li>
+
+        <p>Télécharger: <a href="../../../medias/codes/OSOYOO/M2/m2-lesson5.zip">[Lien direct]</a></p>
+
+        <p>Décompressez le fichier téléchargé, entrez le dossier m2-lesson5, vous verrez deux sous-dossiers: m2-lesson5A et m2-lesson5B</p>
+
+        <p>Ces deux dossiers ont un programme pour deux modes Wi-Fi: le mode AP et le mode STA. Les croquis Arduino pour ces deux modes sont différents. Expliquons ces deux modes un par un</p>
+        
+        <h3>AP Mode</h3>
+        
+        <p>Lorsque vous travaillez en mode AP, notre voiture robot elle-même deviendra un point chaud Wi-Fi. Notre téléphone portable peut se connecter à Robot Car en tant que client Wi-Fi. L'adresse IP de Robot est fixée à 192.168.4.1. Dans une telle situation, la voiture robot et votre téléphone portable ne sont pas connectés à WAN.</p>
+
+        <ol>
+          <li>Décompressez le fichier m2-lesson5, et vous verrez un dossier nommé m2-lesson5a, téléchargez le code dans Arduino.</li>
+          
+          <div align="center">
+            <img src="../../../medias/images/OSOYOO/M2/m2-52.png" alt="" width="1000">
+            <img src="../../../medias/images/OSOYOO/M2/m2-52a.png" alt="" width="1000">
+          </div>
+          
+          <li>Ouvrez votre moniteur Arduino Serial, et vous verrez un résultat similaire en mode AP. Un nouveau SSID Wi-Fi « osoyoo_robot » avec adresse IP 192.168.4.1 apparaîtra dans la fenêtre. Cela signifie que votre voiture Robot a un nom Wi-Fi Hot Spot « osoyoo_robot », son adresse IP est 192.168.4.1</li>
+          
+          <div align="center">
+            <img src="../../../medias/images/OSOYOO/M2/m2-52b.png" alt="" width="1000">
+          </div>          
+          
+          <li>Maintenant, votre voiture Robot devient un point chaud Wi-Fi et définit l'adresse IP comme «192.168.4.1» dans votre section de réglage d'APP.</li>
+
+          <div align="center">
+            <img src="../../../medias/images/OSOYOO/M2/m2-52c.png" alt="" width="1000">
+          </div>   
+          
+          <li>Connectez votre téléphone portable à «osoyoo_robot» Wi-Fi hot_spot, et vous pouvez utiliser le téléphone portable pour contrôler la voiture robot.</li>
+          
+          <div align="center">
+            <img src="../../../medias/images/OSOYOO/M2/m2-52d.png" alt="" width="1000">
+          </div> 
+          </ol>          
+          <p>Vous pouvez cliquer sur les touches de direction ◄ ► ▲ ▼ pour faire bouger la voiture. Utilisez la touche pause «||» pour arrêter le mouvement de la voiture.</p>
+          <p>Cliquez sur Obstacle pour déplacer le côté gauche, cliquez sur Suivi pour déplacer le côté droit.</p>
+          <p>Cliquez sur F1 pour faire un mouvement diagonal en haut à gauche, cliquez sur F3 pour faire un mouvement diagonal en haut à droite</p>
+          <p>Cliquez sur F4 pour faire un mouvement diagonal arrière-gauche, cliquez sur F6 pour faire le mouvement diagonal arrière-droit.</p>
+          
+          <h3>STA Mode</h3>
+          
+          <p>En mode STA, la voiture robot ne fonctionne pas comme un point d'accès Wi-Fi. Au lieu de cela, il deviendra un nœud Internet dans votre réseau local. Vous devez dire à Arduino qui est le Wi-Fi SSID et le mot de passe de votre routeur local, puis Arduino parle au routeur et obtient sa propre adresse IP LAN à partir du serveur DHCP. Vous pouvez utiliser une application mobile pour accéder à l'adresse IP de la voiture robotisée et contrôler son mouvement.</p>
+
+          <ol>
+            <li>Décompressez le fichier m2-lesson5, et vous verrez un dossier nommé m2-lesson5B, puis chargez le code m2-lesson5B.ino dans Arduino</li>
+        
+            <div align="center">
+              <img src="../../../medias/images/OSOYOO/M2/m2-53.png" alt="" width="1000">
+            </div> 
+            
+            <li>Vous devez changer le code Ligne 176 et Ligne 177 :<br><br>char ssid[] = “YOUR_ROUTER_SSID”; // remplacer cela par votre routeur wifi SSID<br>char pass[] = “YOUR_ROUTER_WIFI_PASSWORD”; // remplacer par votre mot de passe wifi</li>
+            
+            <div align="center">
+              <img src="../../../medias/images/OSOYOO/M2/m2-53a.png" alt="" width="1000">
+            </div>             
+            
+            <li>Téléchargez le croquis sur Arduino. Enfin, cliquez sur la fenêtre du moniteur série dans le coin supérieur droit de l'IDE Arduino, vous verrez le résultat suivant:</li>
+            
+            <div align="center">
+              <img src="../../../medias/images/OSOYOO/M2/m2-53b.png" alt="" width="1000">
+            </div>     
+            
+            <li>Dans ce mode, vous verrez une adresse IP, qui est notre adresse IP LAN attribuée par mon routeur. Veuillez écrire cette adresse IP et cliquez sur Configurer l'adresse IP du robot et définissez cette adresse IP dans la section Paramètres de votre APP (pas besoin de modifier le port par défaut 8888 dans l'APP).</li>
+            
+            <div align="center">
+              <img src="../../../medias/images/OSOYOO/M2/m2-53c.png" alt="" width="1000">
+            </div> 
+            
+            <li>Maintenant que votre voiture Robot est connectée à votre LAN, vous pouvez utiliser le téléphone portable sous le même LAN pour contrôler la voiture robotisée. Si votre APP est en WAN, vous devez vous rendre sur votre panneau de configuration du routeur, transférer l'adresse IP du port 80 vers le réseau local de voiture Robot, puis vous pouvez utiliser Router IP pour contrôler la voiture. Cette fonctionnalité fait de notre voiture robotisée un véritable appareil INTERNET DE LA CHOSE</li>
+
+            <li>Vous pouvez cliquer sur les touches de direction ◄ ► ▲ ▼ pour faire bouger la voiture. Utilisez la touche pause «||» pour arrêter le mouvement de la voiture.<br>Cliquez sur Obstacle pour déplacer le côté gauche, cliquez sur Suivi pour déplacer le côté droit.<br>Cliquez sur F1 pour faire un mouvement diagonal en haut à gauche, cliquez sur F3 pour faire le mouvement diagonal supérieur droit.<br>Cliquez sur F4 pour faire un mouvement diagonal arrière-gauche, cliquez sur F6 pour faire le mouvement diagonal arrière-droit.</li>
+            
+            <h3>Note</h3>
+            
+            <b>FAQ sur l'application WIFI UDP et le code d'esquisse:</b>
+
+            <p><b>Q1)</b> Comment régler la vitesse de la voiture robot?<br><b>R:</b> Si vous voulez changer la performance de vitesse de la voiture robotisée, s'il vous plaît suivre les paramètres dans la ligne 11 à 13:</p>
+
+            <blockquote>
+            #définir LA VITESSE 150
+            #définir TURN_SPEED 150
+            #définir SHIFT_SPEED 140
+            </blockquote>
+
+            <p>La valeur de la vitesse détermine la vitesse de déplacement vers l'avant</p>
+            <p>La valeur TURN_SPEED détermine la vitesse de rotation</p>
+            <p>La valeur SHIFT_SPEED détermine la vitesse de décalage parallèle</p>
+
+            <p><b>Q 2)</b> Que s'est-il passé lorsque vous appuyez sur les boutons dans OSOYOO WiFi UDP Robot Car APP?<br><b>R:</b> Lorsque vous appuyez sur un bouton de l'APP, l'APP enverra un message à lettre unique via le protocole UDP à l'appareil cible (dans cet exemple, notre bouclier Arduino WIFI)</p>
+            
+            <div align="center">
+              <table>
+                <tbody>
+                  <tr>
+                    <td>bouton</td>
+                    <td>Message UDP</td>
+                  </tr>
+                  <tr>
+                    <td>F1</td>
+                    <td>F</td>
+                  </tr>
+                  <tr>
+                    <td>F2</td>
+                    <td>G</td>
+                  </tr>
+                  <tr>
+                    <td>F3</td>
+                    <td>H</td>
+                  </tr>
+                  <tr>
+                    <td>F4</td>
+                    <td>I</td>
+                  </tr>
+                  <tr>
+                    <td>F5</td>
+                    <td>J</td>
+                  </tr>
+                  <tr>
+                    <td>F6</td>
+                    <td>K</td>
+                  </tr>
+                  <tr>
+                    <td>▲</td>
+                    <td>A</td>
+                  </tr>
+                  <tr>
+                    <td>▼</td>
+                    <td>B</td>
+                  </tr>
+                  <tr>
+                    <td>►</td>
+                    <td>R</td>
+                  </tr>
+                  <tr>
+                    <td>◄</td>
+                    <td>L</td>
+                  </tr>
+                  <tr>
+                    <td>carré</td>
+                    <td>E</td>
+                  </tr>
+                  <tr>
+                    <td>F7</td>
+                    <td>O</td>
+                  </tr>
+                  <tr>
+                    <td>F8</td>
+                    <td>T</td>
+                  </tr>
+                <tbody>
+              </table>
+
+
+            </div>
+            
+            <p><b>Q3)</b> Comment Arduino gère-t-il la commande UDP?</p>
+
+            <p>La ligne 233 à la ligne 250 dans le fichier m2-lesson5A.ino sont les codes qui réagissent à la commande de téléphone portable. Par exemple, lorsque ▲ est pressé, selon la table Q1, une commande « A » de la lettre a été envoyée du téléphone portable à Arduino. La ligne 233 « A » .... déclaration fera que la voiture fera avancer la voiture.</p>
+
+            <pre id="bottom">
+            char c=paquetBuffer[0];
+            Interrupteur (c) //instructions de contrôle de série
+            {  
+              cas 'A':go_advance(SPEED);;break;
+              cas 'L':left_turn(TURN_SPEED);break;
+              cas 'R':right_turn(TURN_SPEED);break;
+              cas 'B':go_back(SPEED);break;
+              cas 'E':stop_Stop();break;
+              cas 'F':left_shift(0,150,0,150);break; //left ahead
+              cas 'H':right_shift(180,0,150,0);break; //droit en avant
+              cas 'I':left_shift(150,0,150,0); break;//left back
+              cas 'K':right_shift(0,130,0,130); break;//right back
+              cas 'O':left_shift(200,150,150,200); break;//left shift
+              cas 'T':right_shift(200,200,200,200); break;//left shift
+              default:break;
+            }
+          </pre>
+          
+    </main>
+  </body>
+</html>
